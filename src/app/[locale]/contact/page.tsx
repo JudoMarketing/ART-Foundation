@@ -82,7 +82,7 @@ export default async function ContactPage({
           "Contacto" viene a decir algo, y el mapa lo busca después. */}
       <section id="escribir" className="scroll-mt-24 bg-paper">
         <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-          <h2 className="text-4xl sm:text-5xl">{cf.title}</h2>
+          <h2 className="titulo text-4xl sm:text-5xl">{cf.title}</h2>
           <p className="mb-8 mt-4 text-lg text-ink-soft">{cf.lead}</p>
           <ContactForm locale={locale} />
         </div>
@@ -150,7 +150,7 @@ export default async function ContactPage({
       {/* El horario, con el icono de cada clase. */}
       <section className="bg-sky-soft">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="text-4xl font-bold text-ink sm:text-5xl">{c.hoursTitle}</h2>
+          <h2 className="titulo text-4xl font-bold text-ink sm:text-5xl">{c.hoursTitle}</h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-3">
             {CLASSES.map((k) => {
               const Icon = CLASS_ICONS[k.id];
@@ -179,7 +179,7 @@ export default async function ContactPage({
 
       <section className="paper-grain bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="text-3xl font-bold sm:text-4xl">{c.followTitle}</h2>
+          <h2 className="titulo text-3xl font-bold sm:text-4xl">{c.followTitle}</h2>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href={ORG.social.instagram}

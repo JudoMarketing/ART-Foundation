@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/seo";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import VueltaArriba from "@/components/VueltaArriba";
+import { JsonLd, organizacion } from "@/lib/datos-estructurados";
 import "../globals.css";
 
 /**
@@ -92,6 +93,17 @@ export async function generateMetadata({
       ],
     },
     twitter: { card: "summary_large_image", images: ["/og.jpg"] },
+    // La verificación de Google Search Console y de Bing Webmaster Tools.
+    // Cada herramienta entrega un código; se pegan en Vercel y aparecen acá
+    // sin tocar el código. Sin las variables no se imprime nada.
+    verification: {
+      ...(process.env.GOOGLE_SITE_VERIFICATION
+        ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+        : {}),
+      ...(process.env.BING_SITE_VERIFICATION
+        ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
+        : {}),
+    },
     // El icono de la pestaña: el símbolo de la marca. El sitio no tenía
     // ninguno y el navegador mostraba la hoja en blanco.
     icons: {
@@ -143,6 +155,10 @@ export default async function LocaleLayout({
         </main>
 
         <SiteFooter locale={locale as Locale} />
+
+        {/* Quién es la fundación, en el formato que leen los buscadores y
+            los asistentes. Va en todas las páginas. */}
+        <JsonLd data={organizacion(locale as Locale)} />
       </body>
     </html>
   );

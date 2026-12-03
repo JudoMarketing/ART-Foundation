@@ -97,7 +97,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
             </address>
             <Link
               href={localePath(locale, "/classes")}
-              className="link mt-4 inline-block text-sm font-semibold"
+              className="link mt-3 inline-block py-1.5 text-sm font-semibold"
             >
               {c.nav.classes}
             </Link>

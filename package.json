@@ -10,7 +10,8 @@
     "a11y": "node scripts/a11y-check.mjs",
     "auditar:enlaces": "node scripts/auditar-enlaces.mjs",
     "auditar:formularios": "node scripts/auditar-formularios.mjs",
-    "auditar:accesibilidad": "node scripts/auditar-accesibilidad.mjs"
+    "auditar:accesibilidad": "node scripts/auditar-accesibilidad.mjs",
+    "auditar": "node scripts/auditor.mjs"
   },
   "dependencies": {
     "next": "^16.4.6",

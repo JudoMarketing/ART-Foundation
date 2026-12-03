@@ -13,6 +13,9 @@ import {
   IconSpark,
 } from "@/components/ArtIcons";
 import ClassPicker from "@/components/ClassPicker";
+import Link from "next/link";
+import Preguntas from "@/components/Preguntas";
+import { JsonLd, cursos, migas } from "@/lib/datos-estructurados";
 import PageHero from "@/components/PageHero";
 
 export async function generateMetadata({
@@ -64,7 +67,16 @@ export default async function ClassesPage({
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="leaf" foto="clase-joven-pintando" locale={locale} />
+      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="leaf" foto="clase-joven-pintando" locale={locale}>
+        <div className="flex flex-wrap gap-3">
+          <a href="#clases" className="btn btn-fuerte tap inline-flex items-center rounded-full px-7 py-4 text-base font-bold">
+            {t(locale).hero.primary}
+          </a>
+          <Link href={localePath(locale, "/classes/financing")} className="btn btn-linea tap inline-flex items-center rounded-full px-7 py-4 text-base font-bold">
+            {fin(locale).button}
+          </Link>
+        </div>
+      </PageHero>
 
       {/* El sábado como línea de tiempo, no como tres tarjetas.
           Tres cajas iguales dicen "hay tres clases". Una línea con horas
@@ -73,7 +85,7 @@ export default async function ClassesPage({
           manejar. */}
       <section className="bg-sky-soft">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="text-4xl font-bold text-ink sm:text-5xl">{c.dayTitle}</h2>
+          <h2 className="titulo text-4xl font-bold text-ink sm:text-5xl">{c.dayTitle}</h2>
           <p className="mt-4 text-lg text-ink-soft">{c.dayLead}</p>
 
           <ol className="mt-12 grid gap-4 md:grid-cols-3">
@@ -124,7 +136,7 @@ export default async function ClassesPage({
           la clase de fricción que hace que alguien se vaya. */}
       <section id="clases" className="relative scroll-mt-20 bg-brand-soft">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="text-4xl font-bold text-ink sm:text-5xl">{c.pickTitle}</h2>
+          <h2 className="titulo text-4xl font-bold text-ink sm:text-5xl">{c.pickTitle}</h2>
           <p className="mt-4 max-w-2xl text-lg text-ink">{home.classes.lead}</p>
 
           <div className="mt-12">
@@ -150,7 +162,7 @@ export default async function ClassesPage({
       {/* Qué viene incluido: cuatro dibujos y cuatro frases cortas. */}
       <section className="paper-grain bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="text-4xl font-bold sm:text-5xl">{c.includedTitle}</h2>
+          <h2 className="titulo text-4xl font-bold sm:text-5xl">{c.includedTitle}</h2>
 
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {c.included.map((item, i) => {
@@ -177,7 +189,7 @@ export default async function ClassesPage({
           sábado a la mañana. */}
       <section className="paper-grain bg-paper-warm">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="text-4xl font-bold sm:text-5xl">{c.venueTitle}</h2>
+          <h2 className="titulo text-4xl font-bold sm:text-5xl">{c.venueTitle}</h2>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             <article className="card rounded-[--radius-card] bg-paper p-8">
@@ -218,6 +230,8 @@ export default async function ClassesPage({
           </div>
         </div>
       </section>
+      <Preguntas locale={locale} />
+      <JsonLd data={[...cursos(locale), migas(locale, [{ nombre: c.metaTitle, ruta: "/classes" }])]} />
     </>
   );
 }

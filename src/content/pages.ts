@@ -120,6 +120,7 @@ const DICTS = {
         "Tell us which one caught your eye. The foundation writes back with the price and how to pick it up.",
       askCta: "Ask about a piece",
       askThisCta: "Ask about this piece",
+      seeCta: "See the pieces",
       restTitle: "Where the rest goes",
       restBody: "Materials, field trips, and seats for students who cannot pay.",
       byLabel: "by",
@@ -153,6 +154,8 @@ const DICTS = {
       internBody:
         "Same process, longer commitment, and a letter that speaks to the work, not just the hours.",
       cta: "Apply",
+      heroCta: "Apply to volunteer",
+      howCta: "See how it goes",
       formLead: "The form takes about ten minutes and you only fill it once.",
     },
 
@@ -336,6 +339,7 @@ const DICTS = {
         "Dinos cuál te gustó. La fundación te responde con el precio y cómo retirarla.",
       askCta: "Preguntar por una pieza",
       askThisCta: "Preguntar por esta pieza",
+      seeCta: "Ver las piezas",
       restTitle: "A dónde va el resto",
       restBody: "Materiales, paseos, y lugares para estudiantes que no pueden pagar.",
       byLabel: "de",
@@ -369,12 +373,14 @@ const DICTS = {
       internBody:
         "El mismo proceso, más compromiso, y una carta que habla del trabajo, no solo de las horas.",
       cta: "Postularme",
+      heroCta: "Postularme como voluntario",
+      howCta: "Ver cómo funciona",
       formLead: "El formulario toma unos diez minutos y se llena una sola vez.",
     },
 
     /* ── Blog ───────────────────────────────────────────────────────────── */
     blog: {
-      metaTitle: "Blog",
+      metaTitle: "Blog de la fundación",
       metaDesc: "En qué estamos trabajando, contado por quienes lo hacen.",
       eyebrow: "Desde la fundación",
       title: "Lo que pasa en el salón.",

@@ -48,6 +48,16 @@ const TRAMA = {
   paper: "trama-mixto",
 } as const;
 
+/** El bloque de color que va corrido detrás de la foto. */
+const RESPALDO = {
+  brand: "var(--color-brand-40)",
+  sky: "var(--color-sky-40)",
+  ink: "var(--color-sky-40)",
+  leaf: "var(--color-leaf-40)",
+  sun: "var(--color-gris-20)",
+  paper: "var(--color-gris-20)",
+} as const;
+
 /** El color del rótulo de arriba: el `-ink` del tinte, que pasa 4.8:1 o más. */
 const ROTULO = {
   brand: "text-brand-ink",
@@ -100,14 +110,20 @@ export default function PageHero({
         </div>
 
         {foto && (
-          <Foto
-            slug={foto}
-            locale={locale}
-            aspect="aspect-video lg:aspect-4/3"
-            className="card rounded-[--radius-card]"
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            priority
-          />
+          /* Las esquinas del logo alrededor de la foto, y un bloque del tinte
+             de la página corrido detrás. Son los dos detalles que hacen que
+             la foto se vea puesta y no pegada. */
+          <div className="marco respaldo mx-1 mb-3 lg:mx-0" style={{ "--respaldo": RESPALDO[tone] } as React.CSSProperties}>
+            <span aria-hidden="true" className="respaldo-fondo" />
+            <Foto
+              slug={foto}
+              locale={locale}
+              aspect="aspect-4/3"
+              className="card rounded-[--radius-card]"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              priority
+            />
+          </div>
         )}
       </div>
     </section>

@@ -29,24 +29,52 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
 
+  // Los formularios ya van con `noindex` en su propia página, pero eso
+  // Google lo aprende recién después de entrar. Acá no entra.
+  //
+  // `/admin` va con las dos protecciones a la vez y no es exceso: el robots
+  // pide que no entren, y el `noindex` del portal es lo que vale si alguien
+  // entró igual. Adentro hay datos de familias y de menores.
+  const disallow = [
+    "/api/",
+    "/admin",
+    "/register/apply",
+    "/volunteer/apply",
+    "/classes/financing",
+  ];
+
+  /**
+   * Los rastreadores de los asistentes de IA, nombrados uno por uno.
+   *
+   * Con la regla general (`*`) ya podían entrar. Se los nombra igual porque
+   * varios hosting y varias plantillas los bloquean por defecto, y una regla
+   * explícita deja escrito que acá la decisión es la contraria: una fundación
+   * quiere que cuando alguien le pregunte a ChatGPT o a Copilot por clases de
+   * arte inclusivas en Miami, la respuesta la nombre.
+   *
+   * Tienen las mismas puertas cerradas que todos: los formularios y el portal.
+   */
+  const asistentes = [
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Google-Extended",
+    "Applebot-Extended",
+    "Bingbot",
+    "CCBot",
+    "meta-externalagent",
+  ];
+
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      // Los formularios ya van con `noindex` en su propia página, pero eso
-      // Google lo aprende recién después de entrar. Acá no entra.
-      //
-      // `/admin` va con las dos protecciones a la vez y no es exceso: el
-      // robots pide que no entren, y el `noindex` del portal es lo que vale
-      // si alguien entró igual. Adentro hay datos de familias y de menores.
-      disallow: [
-        "/api/",
-        "/admin",
-        "/register/apply",
-        "/volunteer/apply",
-        "/classes/financing",
-      ],
-    },
+    rules: [
+      { userAgent: "*", allow: "/", disallow },
+      { userAgent: asistentes, allow: "/", disallow },
+    ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
   };

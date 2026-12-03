@@ -5,7 +5,7 @@ import { localePath, type Locale } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/seo";
 import { p } from "@/content/pages";
 import { ORG } from "@/content/site";
-import { OBRA } from "@/content/obra";
+import { GALERIA } from "@/content/obra";
 import {
   IconCertificate,
   IconFramedArt,
@@ -43,7 +43,16 @@ export default async function AboutPage({
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="brand" foto="adultos-en-taller" locale={locale} />
+      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="brand" foto="adultos-en-taller" locale={locale}>
+        <div className="flex flex-wrap gap-3">
+          <Link href={localePath(locale, "/classes")} className="btn btn-fuerte tap inline-flex items-center rounded-full px-7 py-4 text-base font-bold">
+            {c.ctaClasses}
+          </Link>
+          <Link href={localePath(locale, "/donate")} className="btn btn-linea tap inline-flex items-center rounded-full px-7 py-4 text-base font-bold">
+            {c.ctaDonate}
+          </Link>
+        </div>
+      </PageHero>
 
       {/* Los tres números. Van solos, grandes, sin párrafo alrededor: un año
           y un registro dicen más de una fundación que tres frases sobre su
@@ -64,7 +73,7 @@ export default async function AboutPage({
       {/* Los cuatro pilares: un verbo y un dibujo cada uno. */}
       <section className="paper-grain bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="text-4xl font-bold sm:text-5xl">{c.pillarsTitle}</h2>
+          <h2 className="titulo text-4xl font-bold sm:text-5xl">{c.pillarsTitle}</h2>
 
           <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {c.pillars.map((pillar, i) => {
@@ -119,7 +128,7 @@ export default async function AboutPage({
       <section className="bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {["adultos-en-taller", "instructora-y-alumna", "teatro-en-escena", "grupo-con-bolsas"].map((f) => (
+            {["teatro-en-escena", "grupo-con-sus-bolsas", "teatro-silla-ruedas", "cuatro-frente-al-arbol"].map((f) => (
               <li key={f}>
                 <Foto
                   slug={f}
@@ -138,16 +147,19 @@ export default async function AboutPage({
           ahorra el párrafo que lo diría peor. */}
       <section className="paper-grain bg-paper-warm">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {OBRA.slice(0, 4).map((pieza) => (
+          {/* Dos piezas de la galería, que no son las de la tienda ni las de
+              la portada: el sitio no repite los mismos cuadros página tras
+              página. */}
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {GALERIA.slice(6, 8).map((pieza) => (
               <li key={pieza.slug}>
-                <div className="aspect-square overflow-hidden rounded-[--radius-card] border border-line">
+                <div className="aspect-4/3 overflow-hidden rounded-[--radius-card] border border-line">
                   <Image
-                    src={`/obra/${pieza.slug}.webp`}
+                    src={`/galeria/${pieza.slug}.webp`}
                     alt={pieza.alt[locale]}
                     width={pieza.w}
                     height={pieza.h}
-                    sizes="(min-width: 640px) 25vw, 50vw"
+                    sizes="(min-width: 640px) 50vw, 100vw"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -155,7 +167,7 @@ export default async function AboutPage({
             ))}
           </ul>
 
-          <h2 className="mt-14 text-4xl font-bold sm:text-5xl">{c.ctaTitle}</h2>
+          <h2 className="titulo mt-14 text-4xl font-bold sm:text-5xl">{c.ctaTitle}</h2>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href={localePath(locale, "/classes")}

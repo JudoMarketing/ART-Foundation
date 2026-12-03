@@ -14,6 +14,9 @@ import {
 } from "@/content/blog";
 import { ORG } from "@/content/site";
 import TarjetaArticulo from "@/components/TarjetaArticulo";
+import Banda from "@/components/Banda";
+import { t } from "@/content/copy";
+import { JsonLd, articuloLd, migas } from "@/lib/datos-estructurados";
 
 /**
  * Un artículo del blog.
@@ -217,7 +220,7 @@ export default async function ArticuloPage({
 
       <aside className="border-t border-line bg-paper-warm">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-3xl sm:text-4xl">{c.moreTitle}</h2>
+          <h2 className="titulo text-3xl sm:text-4xl">{c.moreTitle}</h2>
           <ul className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {otros.map((x) => (
               <li key={x.slug}>
@@ -232,6 +235,31 @@ export default async function ArticuloPage({
           </ul>
         </div>
       </aside>
+
+      <Banda tono="leaf" titulo={t(locale).closing.title} texto={t(locale).closing.body}>
+        <Link
+          href={`${localePath(locale, "/classes")}#clases`}
+          className="btn btn-fuerte tap inline-flex items-center rounded-full px-9 py-4 text-lg font-bold"
+        >
+          {t(locale).closing.primary}
+        </Link>
+        <Link
+          href={localePath(locale, "/donate")}
+          className="btn btn-linea tap inline-flex items-center rounded-full px-9 py-4 text-lg font-bold"
+        >
+          {t(locale).hero.secondary}
+        </Link>
+      </Banda>
+
+      <JsonLd
+        data={[
+          articuloLd(a, locale),
+          migas(locale, [
+            { nombre: "Blog", ruta: "/blog" },
+            { nombre: v.titulo, ruta: `/blog/${a.slug}` },
+          ]),
+        ]}
+      />
     </article>
   );
 }

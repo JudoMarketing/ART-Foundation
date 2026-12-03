@@ -134,7 +134,7 @@ No bloquean nada hoy. Las dejo escritas para no olvidarlas.
 
 **Esto se confirma antes de que el sitio salga en vivo.**
 
-Hay catorce fotos puestas (`public/fotos/`, catalogadas en
+Hay diecinueve fotos puestas (`public/fotos/`, catalogadas en
 `src/content/fotos.ts`). Salieron de la biblioteca de medios del WordPress de
 la fundación, o sea que son fotos que **la fundación ya publica hoy en su
 propio sitio público**. En varias aparecen menores.
@@ -167,6 +167,14 @@ a esos artículos en el WordPress, y en varias hay menores.
    una foto propia para cada uno, se pone.
 3. **Los textos están tal cual los escribieron sus autores**, guiones largos
    incluidos. Son artículos firmados y no se editaron.
+
+---
+
+## 🔎 Buscadores
+
+Todo lo técnico está hecho; ver `docs/BUSCADORES.md`. Queda poner
+`NEXT_PUBLIC_SITE_URL` en Vercel mientras el sitio sea de prueba, y dar de
+alta Search Console y Bing Webmaster Tools cuando el dominio esté conectado.
 
 ---
 

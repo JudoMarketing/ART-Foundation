@@ -61,6 +61,14 @@ export default async function DonatePage({
   return (
     <>
       <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="brand" foto="entrega-de-cuadro" locale={locale}>
+        <div className="mb-8 flex flex-wrap gap-3">
+          <Link href={`${localePath(locale, "/contact")}?topic=donation#escribir`} className="btn btn-fuerte tap inline-flex items-center rounded-full px-7 py-4 text-base font-bold">
+            {c.formCta}
+          </Link>
+          <a href={ORG.phoneHref} className="btn btn-linea tap inline-flex items-center rounded-full px-7 py-4 text-base font-bold">
+            {c.callCta}
+          </a>
+        </div>
         <div className="coin-flow max-w-3xl" aria-hidden="true">
           {COINS.map((delay, i) => (
             <span
@@ -80,7 +88,7 @@ export default async function DonatePage({
           abstracta en una cosa que existe. */}
       <section className="paper-grain bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="text-4xl font-bold sm:text-5xl">{c.amountsTitle}</h2>
+          <h2 className="titulo text-4xl font-bold sm:text-5xl">{c.amountsTitle}</h2>
 
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {/* Cuatro montos en cuatro tintes pastel distintos, cada cifra de
@@ -121,7 +129,7 @@ export default async function DonatePage({
           desde Google no vio la portada. */}
       <section className="bg-sky-soft">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="text-4xl font-bold text-ink sm:text-5xl">{c.usesTitle}</h2>
+          <h2 className="titulo text-4xl font-bold text-ink sm:text-5xl">{c.usesTitle}</h2>
 
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {home.donate.uses.map((u, i) => {
@@ -153,7 +161,7 @@ export default async function DonatePage({
       <section className="bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <Foto
-            slug="tres-con-su-obra"
+            slug="manos-pintando-circulos"
             locale={locale}
             aspect="aspect-16/9"
             className="card rounded-[--radius-card]"
@@ -168,7 +176,7 @@ export default async function DonatePage({
       <section className="relative bg-brand-soft">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <div className="card rounded-[--radius-card] bg-paper p-8 sm:p-10">
-            <h2 className="text-3xl sm:text-4xl">{c.howTitle}</h2>
+            <h2 className="titulo text-3xl sm:text-4xl">{c.howTitle}</h2>
             <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.howBody}</p>
 
             <div className="mt-8 flex flex-wrap gap-4">
@@ -193,7 +201,7 @@ export default async function DonatePage({
           de ley, no se traduce ni se resume. */}
       <section className="paper-grain bg-paper-warm">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="text-3xl font-bold sm:text-4xl">{c.receiptTitle}</h2>
+          <h2 className="titulo text-3xl font-bold sm:text-4xl">{c.receiptTitle}</h2>
           <p className="mt-5 max-w-3xl text-lg text-ink-soft">{home.donate.receipt}</p>
 
           <p className="mt-4 font-semibold">

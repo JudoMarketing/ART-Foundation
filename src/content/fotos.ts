@@ -172,6 +172,51 @@ export const FOTOS: Foto[] = [
       es: "Una estudiante sostiene un cuadro enmarcado junto a la persona que la acompañó a hacerlo.",
     },
   },
+  {
+    slug: "apoyo-en-mandalas",
+    w: 1200,
+    h: 1600,
+    alt: {
+      en: "An instructor in a blue shirt helps a student at a table covered with mandalas to color, while two more students work beside them.",
+      es: "Una instructora de camisa azul ayuda a una estudiante en una mesa cubierta de mandalas para colorear, mientras otras dos estudiantes trabajan al lado.",
+    },
+  },
+  {
+    slug: "grupo-con-sus-bolsas",
+    w: 1200,
+    h: 900,
+    alt: {
+      en: "A large group of students and instructors stands behind a table lined with the paper bags they painted.",
+      es: "Un grupo grande de estudiantes e instructores de pie detrás de una mesa con las bolsas de papel que pintaron.",
+    },
+  },
+  {
+    slug: "cuatro-frente-al-arbol",
+    w: 1200,
+    h: 1035,
+    alt: {
+      en: "Four students in black aprons stand in front of a large painting of a tree made of colored dots.",
+      es: "Cuatro estudiantes con delantal negro de pie frente a un cuadro grande de un árbol hecho de puntos de colores.",
+    },
+  },
+  {
+    slug: "manos-pintando-circulos",
+    w: 1200,
+    h: 1600,
+    alt: {
+      en: "Two students' hands paint concentric circles in bright colors over a sheet of mandalas.",
+      es: "Las manos de dos estudiantes pintan círculos concéntricos de colores vivos sobre una hoja de mandalas.",
+    },
+  },
+  {
+    slug: "teatro-con-tubos",
+    w: 1200,
+    h: 900,
+    alt: {
+      en: "A theatre group in a bright room, each person holding a tall colored foam tube upright.",
+      es: "Un grupo de teatro en un salón luminoso, cada persona sosteniendo en alto un tubo de espuma de color.",
+    },
+  },
 ];
 
 const PORSLUG = new Map(FOTOS.map((f) => [f.slug, f]));

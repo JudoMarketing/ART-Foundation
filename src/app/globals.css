@@ -869,3 +869,85 @@ html { text-size-adjust: 100%; }
     font-size: 16px !important;
   }
 }
+
+
+/* ═══ Los detalles ═══════════════════════════════════════════════════════
+   Cuatro gestos, los cuatro sacados del logo y del manual. Son pocos a
+   propósito: un sitio se ve trabajado cuando repite los mismos detalles con
+   disciplina, no cuando tiene muchos distintos.
+
+   1. `.titulo`   La barrita de tres colores sobre cada título de sección.
+                  Son el magenta, el verde y el cian de las letras A, R y T.
+   2. `.marco`    Las dos esquinas del logo alrededor de una foto. El símbolo
+                  de la fundación es un encuadre; acá encuadra a su gente.
+   3. `.respaldo` Un bloque de tinte corrido detrás de la foto, que la
+                  despega del fondo sin usar sombra.
+   4. `.banda`    La franja de cierre de cada página, con la acción que se
+                  espera de quien llegó hasta el final. */
+
+.titulo::before {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  margin-bottom: 1.1rem;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-brand) 0 33.34%,
+    var(--color-leaf) 33.34% 66.67%,
+    var(--color-sky) 66.67% 100%
+  );
+}
+.titulo-centro::before { margin-inline: auto; }
+
+.marco { position: relative; }
+.marco::before,
+.marco::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--color-gris);
+  pointer-events: none;
+}
+.marco::before { top: -0.7rem; left: -0.7rem; border-right: 0; border-bottom: 0; }
+.marco::after { right: -0.7rem; bottom: -0.7rem; border-left: 0; border-top: 0; }
+
+.respaldo { position: relative; isolation: isolate; }
+.respaldo > .respaldo-fondo {
+  position: absolute;
+  inset: 1rem -0.8rem -0.8rem 1rem;
+  z-index: -1;
+  border-radius: var(--radius-card);
+  background: var(--respaldo, var(--color-brand-40));
+}
+
+/* La píldora numerada o con icono que abre una tarjeta. */
+.ficha {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: var(--ficha, var(--color-brand-20));
+  flex-shrink: 0;
+}
+
+/* Una tarjeta con el filo de arriba del color de su tema. */
+.filo { border-top: 4px solid var(--filo, var(--color-brand-40)); }
+
+/* La cinta de datos: tres o cuatro hechos cortos en fila, entre secciones. */
+.cinta {
+  display: grid;
+  gap: 1px;
+  background: var(--color-line);
+  border-block: 1px solid var(--color-line);
+}
+.cinta > * { background: var(--color-paper); }
+
+/* Los enlaces del pie, con alto de dedo. Vienen del kit a 17px de alto, uno
+   debajo del otro: en un teléfono se toca el de al lado. Se les da aire acá,
+   sin tocar el componente del kit. */
+.jf a { display: inline-block; padding-block: 0.3rem; }

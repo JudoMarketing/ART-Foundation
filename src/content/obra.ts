@@ -235,3 +235,115 @@ export const OBRA_TIENDA = ["kandinsky-ko", "naturaleza-05", "noche-estrellada-g
  * Mientras sea un marcador, **no se publica la tienda con precios**.
  */
 export const PORCENTAJE_ESTUDIANTE_PROVISIONAL = 40;
+
+/**
+ * La galería: obra de los estudiantes que NO está a la venta.
+ *
+ * Existe para que el sitio no muestre los mismos nueve cuadros en tres
+ * páginas. La tienda enseña lo que se vende; la portada y "Nosotros" enseñan
+ * estas otras, que salieron de las mismas clases. Vienen de la biblioteca del
+ * WordPress de la fundación, igual que las de la tienda.
+ *
+ * Las iniciales salen del nombre del archivo original, como en la tienda. Las
+ * que no las traían van sin crédito. Se dejaron afuera a propósito las piezas
+ * donde el estudiante escribió su nombre sobre la obra: son menores.
+ */
+export type PiezaGaleria = {
+  slug: string;
+  w: number;
+  h: number;
+  credito: string | null;
+  tecnica: { en: string; es: string };
+  alt: { en: string; es: string };
+};
+
+export const GALERIA: PiezaGaleria[] = [
+  {
+    slug: "noche-estrellada-cb",
+    w: 1000,
+    h: 789,
+    credito: "C.B.",
+    tecnica: { en: "Oil pastel on canvas board", es: "Pastel al óleo sobre cartón entelado" },
+    alt: {
+      en: "A starry night in oil pastel: dark cypress shapes against a bright blue sky full of swirling green and orange stars.",
+      es: "Una noche estrellada en pastel al óleo: cipreses oscuros contra un cielo azul intenso lleno de estrellas verdes y naranjas en remolino.",
+    },
+  },
+  {
+    slug: "neurografico-01",
+    w: 1000,
+    h: 696,
+    credito: null,
+    tecnica: { en: "Watercolour and ink", es: "Acuarela y tinta" },
+    alt: {
+      en: "An abstract of rounded shapes outlined in black and filled with pink, orange, blue and green watercolour.",
+      es: "Un abstracto de formas redondeadas con contorno negro, rellenas de acuarela rosa, naranja, azul y verde.",
+    },
+  },
+  {
+    slug: "hojas-vitral-01",
+    w: 1000,
+    h: 750,
+    credito: null,
+    tecnica: { en: "Marker and oil pastel on paper", es: "Marcador y pastel al óleo sobre papel" },
+    alt: {
+      en: "Autumn leaves in yellow, red and green over a diagonal band of stained glass blocks in blue and red.",
+      es: "Hojas de otoño amarillas, rojas y verdes sobre una franja diagonal de bloques tipo vitral en azul y rojo.",
+    },
+  },
+  {
+    slug: "noche-estrellada-ag",
+    w: 1000,
+    h: 781,
+    credito: "A.G.",
+    tecnica: { en: "Oil pastel on canvas", es: "Pastel al óleo sobre lienzo" },
+    alt: {
+      en: "A starry night in deep blue: a tall dark tower, a yellow moon, a swirl of white across the sky and small orange houses below.",
+      es: "Una noche estrellada en azul profundo: una torre oscura, una luna amarilla, un remolino blanco en el cielo y casitas naranjas abajo.",
+    },
+  },
+  {
+    slug: "neurografico-02",
+    w: 1000,
+    h: 665,
+    credito: null,
+    tecnica: { en: "Watercolour and ink", es: "Acuarela y tinta" },
+    alt: {
+      en: "An abstract of flowing shapes outlined in black, in blues and purples with patches of yellow and pink.",
+      es: "Un abstracto de formas fluidas con contorno negro, en azules y morados con manchas amarillas y rosadas.",
+    },
+  },
+  {
+    slug: "noche-estrellada-cb-negro",
+    w: 1000,
+    h: 750,
+    credito: "C.B.",
+    tecnica: { en: "Oil pastel on black paper", es: "Pastel al óleo sobre papel negro" },
+    alt: {
+      en: "A starry night on black paper: orange and green cypress lines under white swirls and round yellow stars.",
+      es: "Una noche estrellada sobre papel negro: cipreses de líneas naranjas y verdes bajo remolinos blancos y estrellas amarillas redondas.",
+    },
+  },
+  {
+    slug: "noche-estrellada-ko",
+    w: 1000,
+    h: 750,
+    credito: "K.O.",
+    tecnica: { en: "Oil pastel on black paper", es: "Pastel al óleo sobre papel negro" },
+    alt: {
+      en: "A starry night on black paper drawn in short white and blue strokes, with spiral stars and a few thin trees.",
+      es: "Una noche estrellada sobre papel negro hecha de trazos cortos blancos y azules, con estrellas en espiral y unos árboles delgados.",
+    },
+  },
+  {
+    slug: "hojas-vitral-02",
+    w: 1000,
+    h: 750,
+    credito: null,
+    tecnica: { en: "Marker and oil pastel on paper", es: "Marcador y pastel al óleo sobre papel" },
+    alt: {
+      en: "Maple leaves, some coloured and some left white, over stained glass blocks between a blue and an orange triangle.",
+      es: "Hojas de arce, unas coloreadas y otras en blanco, sobre bloques tipo vitral entre un triángulo azul y uno naranja.",
+    },
+  },
+];

@@ -58,6 +58,29 @@ pasa.
 | `btn-linea` | Blanco con borde gris | Todo lo demás: llamar, redes, volver. |
 | `btn-arte` / `btn-teatro` / `btn-guitarra` | Tinte al 40 % del color de cada clase | Solo en el selector de clases. |
 
+### Los detalles
+
+Cuatro gestos, los cuatro sacados del logo y del manual. Se repiten con
+disciplina en todo el sitio; no se inventa un quinto.
+
+| Clase | Qué es |
+|---|---|
+| `.titulo` | La barrita magenta, verde y cian sobre cada título de sección: los colores de las letras A, R y T. |
+| `.marco` | Las dos esquinas del logo alrededor de una foto. |
+| `.respaldo` | Un bloque de tinte corrido detrás de la foto. |
+| `<Banda>` | La franja de cierre de página, con la acción que se espera. Nunca rosa, porque el pie ya lo es. |
+
+Reglas que salieron de la revisión del cliente:
+
+- **Un botón rosa claro (`btn-suave`) no va sobre fondo rosa.** Sobre un
+  tinte, el botón secundario es `btn-linea` (blanco).
+- **La acción va en la cabecera de la página**, no después de tres secciones.
+- **Una foto se usa en una sola página.** La obra de la tienda se muestra en
+  la tienda; la portada y "Nosotros" usan la galería (`GALERIA` en
+  `content/obra.ts`).
+- **En teléfono las fotos de grupo van verticales**, para que el recorte no
+  se quede con la mesa.
+
 ### El logo y las tramas
 
 `public/marca/logo.svg` y `simbolo.svg` son el logo real, en vector, sacado
@@ -209,6 +232,7 @@ Con el sitio compilado y corriendo (`npm run build && npm start`):
 
 | Comando | Qué revisa |
 |---|---|
+| `npm run auditar -- <dirección>` | **El auditor general.** Recorre cualquier sitio en un teléfono simulado y escribe `informe-auditoria.md`: enlaces y anclas rotas, H1, descripciones, canónicos, datos estructurados, a qué altura aparece el primer botón, imágenes repetidas, desbordes, botones chicos y axe. Sirve para este sitio y para cualquier otro. |
 | `npm run a11y` | axe y recorrido con teclado (el guion original) |
 | `npm run auditar:enlaces` | Cada enlace y cada ancla de cada página, en los dos idiomas. Avisa de textos de borrador, páginas sin `og:image` y páginas sin un solo H1. |
 | `npm run auditar:formularios` | Llena y envía los cuatro formularios de punta a punta en un teléfono simulado, más el menú, el cambio de idioma y el selector de clases. No manda correos: intercepta el envío. |

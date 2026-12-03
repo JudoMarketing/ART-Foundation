@@ -102,7 +102,16 @@ export default async function StorePage({
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="leaf" foto="tres-con-su-obra" locale={locale} />
+      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="leaf" foto="tres-con-su-obra" locale={locale}>
+        <div className="flex flex-wrap gap-3">
+          <a href="#piezas" className="btn btn-fuerte tap inline-flex items-center rounded-full px-7 py-4 text-base font-bold">
+            {c.seeCta}
+          </a>
+          <Link href={`${localePath(locale, "/contact")}?topic=piece#escribir`} className="btn btn-linea tap inline-flex items-center rounded-full px-7 py-4 text-base font-bold">
+            {c.askCta}
+          </Link>
+        </div>
+      </PageHero>
 
       {/* Dos categorías: las que están a la venta y las que ya se
           vendieron, con su cuenta.
@@ -113,9 +122,9 @@ export default async function StorePage({
           pieza desaparece el mismo día que se vende, nadie ve nunca que en
           esta tienda se venden cuadros, y el estudiante que la hizo pierde
           el único registro público de que su obra encontró comprador. */}
-      <section className="paper-grain bg-paper">
+      <section id="piezas" className="paper-grain scroll-mt-24 bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="text-3xl font-bold sm:text-4xl">{c.availableTitle}</h2>
+          <h2 className="titulo text-3xl font-bold sm:text-4xl">{c.availableTitle}</h2>
           <ul className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {aLaVenta.map((pieza) => (
               <li key={pieza.slug}>{tarjeta(pieza)}</li>
@@ -128,7 +137,7 @@ export default async function StorePage({
         <section className="border-t border-line bg-paper-warm">
           <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
             <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-              <h2 className="text-3xl font-bold sm:text-4xl">{c.soldTitle}</h2>
+              <h2 className="titulo text-3xl font-bold sm:text-4xl">{c.soldTitle}</h2>
               {/* La cuenta. Es la prueba de que la tienda funciona, y por eso
                   va grande y al lado del título, no escondida abajo. */}
               <p className="rounded-full bg-[var(--color-was)] px-5 py-2 text-lg font-bold text-ink">
@@ -152,7 +161,7 @@ export default async function StorePage({
       <section className="bg-leaf-soft">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <div className="card rounded-[--radius-card] bg-paper p-8 sm:p-10">
-            <h2 className="text-3xl sm:text-4xl">{c.howTitle}</h2>
+            <h2 className="titulo text-3xl sm:text-4xl">{c.howTitle}</h2>
             <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.howBody}</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
@@ -175,7 +184,7 @@ export default async function StorePage({
       {/* A dónde va el resto del dinero. */}
       <section className="paper-grain bg-paper-warm">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="text-3xl font-bold sm:text-4xl">{c.restTitle}</h2>
+          <h2 className="titulo text-3xl font-bold sm:text-4xl">{c.restTitle}</h2>
           <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.restBody}</p>
           <div aria-hidden="true" className="mt-8 flex flex-wrap items-center gap-5">
             <IconBrushes className="h-10 w-10" />

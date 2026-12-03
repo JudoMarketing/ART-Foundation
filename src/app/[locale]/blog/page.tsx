@@ -65,7 +65,7 @@ export default async function BlogPage({
 
       <section className="bg-sky-soft">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="text-3xl sm:text-4xl">{c.followTitle}</h2>
+          <h2 className="titulo text-3xl sm:text-4xl">{c.followTitle}</h2>
           <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.followBody}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
