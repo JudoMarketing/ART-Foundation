@@ -8,6 +8,8 @@ import { ORG } from "@/content/site";
 import { IconBrushes, IconTag, IconTicket, IconVan } from "@/components/ArtIcons";
 import PageHero from "@/components/PageHero";
 import SoldSticker from "@/components/SoldSticker";
+import Link from "next/link";
+import { localePath } from "@/lib/i18n";
 
 export async function generateMetadata({
   params,
@@ -83,13 +85,24 @@ export default async function StorePage({
             {c.shareLabel}
           </p>
         )}
+
+        {/* Lo que se puede hacer con una pieza que gustó. Lleva al formulario
+            con esta pieza ya elegida. */}
+        {!pieza.vendida && (
+          <Link
+            href={`${localePath(locale, "/contact")}?topic=piece&piece=${pieza.slug}#escribir`}
+            className="btn btn-suave tap mt-5 flex items-center justify-center rounded-full px-5 py-3 text-base font-bold"
+          >
+            {c.askThisCta}
+          </Link>
+        )}
       </figcaption>
     </figure>
   );
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="sun" imagen="naturaleza-04" />
+      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="leaf" foto="tres-con-su-obra" locale={locale} />
 
       {/* Dos categorías: las que están a la venta y las que ya se
           vendieron, con su cuenta.
@@ -134,18 +147,27 @@ export default async function StorePage({
         </section>
       )}
 
-      {/* Todavía no se cobra. Decirlo, y dar la salida que sí existe. */}
-      <section className="bg-brand-soft">
+      {/* Cómo se compra hoy: se pregunta, y la fundación responde con el
+          precio y el retiro. */}
+      <section className="bg-leaf-soft">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <div className="card rounded-[--radius-card] bg-paper p-10">
-            <h2 className="text-3xl font-bold sm:text-4xl">{c.soonTitle}</h2>
-            <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.soonBody}</p>
-            <a
-              href={`mailto:${ORG.email}`}
-              className="btn tap mt-8 inline-flex items-center rounded-full bg-brand-solid px-8 py-4 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
-            >
-              {c.askCta}
-            </a>
+          <div className="card rounded-[--radius-card] bg-paper p-8 sm:p-10">
+            <h2 className="text-3xl sm:text-4xl">{c.howTitle}</h2>
+            <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.howBody}</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href={`${localePath(locale, "/contact")}?topic=piece#escribir`}
+                className="btn btn-fuerte tap inline-flex items-center rounded-full px-8 py-4 text-base font-bold"
+              >
+                {c.askCta}
+              </Link>
+              <a
+                href={ORG.phoneHref}
+                className="btn btn-linea tap inline-flex items-center rounded-full px-8 py-4 text-base font-bold"
+              >
+                {ORG.phone}
+              </a>
+            </div>
           </div>
         </div>
       </section>

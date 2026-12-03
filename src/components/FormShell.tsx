@@ -93,8 +93,7 @@ export default function FormShell({
    */
   void tono;
   const acento = {
-    barra: "bg-ink",
-    boton: "bg-ink",
+    barra: "bg-brand",
     anillo: "border-ink",
   };
 
@@ -206,25 +205,34 @@ export default function FormShell({
           <button
             type="button"
             onClick={() => irA(indice - 1)}
-            className="btn tap inline-flex items-center rounded-full border-2 border-ink px-7 py-3.5 text-base font-bold text-ink transition-transform hover:scale-[1.03]"
+            className="btn btn-linea tap inline-flex items-center rounded-full px-7 py-3.5 text-base font-bold transition-transform hover:scale-[1.03]"
           >
             ← {textos.atras}
           </button>
         )}
 
+        {/* Las dos `key` no son un adorno. "Siguiente" y "Enviar" ocupan el
+            mismo lugar, y sin llaves distintas React reutiliza el mismo botón
+            y solo le cambia el `type` de `button` a `submit`. Ese cambio pasa
+            DENTRO del mismo clic, así que el navegador terminaba el clic sobre
+            un botón que ya era de enviar: tocar "Siguiente" en el penúltimo
+            paso mandaba el formulario sin que nadie hubiera visto el último.
+            Con llaves distintas el botón tocado se retira y aparece otro. */}
         {ultimo ? (
           <button
+            key="enviar"
             type="submit"
             disabled={enviando}
-            className={`btn tap inline-flex items-center rounded-full ${acento.boton} px-9 py-4 text-lg font-bold text-paper transition-transform hover:scale-[1.03] disabled:opacity-70`}
+            className={`btn btn-fuerte tap inline-flex items-center rounded-full px-9 py-4 text-lg font-bold transition-transform hover:scale-[1.03] disabled:opacity-70`}
           >
             {enviando ? textos.enviando : textos.enviar}
           </button>
         ) : (
           <button
+            key="siguiente"
             type="button"
             onClick={() => validarPaso() && irA(indice + 1)}
-            className={`btn tap inline-flex items-center rounded-full ${acento.boton} px-9 py-4 text-lg font-bold text-paper transition-transform hover:scale-[1.03]`}
+            className={`btn btn-fuerte tap inline-flex items-center rounded-full px-9 py-4 text-lg font-bold transition-transform hover:scale-[1.03]`}
           >
             {textos.siguiente} →
           </button>
@@ -237,7 +245,7 @@ export default function FormShell({
 /* Los errores viajan por contexto para que cada campo pinte el suyo sin que
    haya que pasarlos a mano por cinco niveles de componentes. */
 import { createContext, useContext } from "react";
-const ErroresContexto = createContext<Record<string, string>>({});
+export const ErroresContexto = createContext<Record<string, string>>({});
 export function useError(id: string): string | undefined {
   return useContext(ErroresContexto)[id];
 }

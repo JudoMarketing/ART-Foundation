@@ -42,7 +42,7 @@ export default async function VolunteerPage({
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="sky" imagen="kandinsky-xf" />
+      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="sky" foto="apoyo-uno-a-uno" locale={locale} />
 
       {/* Los cuatro pasos, numerados y con dibujo. Es un proceso con espera
           de por medio; verlo entero de una hace que la espera se entienda en
@@ -57,7 +57,7 @@ export default async function VolunteerPage({
               // Los cuatro pasos, cada uno de un color de la marca. Es un
               // círculo de 36px: color en superficie chica, que es donde el
               // color suma en vez de gritar.
-              const bola = ["bg-brand-solid", "bg-sky-deep", "bg-leaf-deep", "bg-sun-deep"][i];
+              const bola = ["bg-brand-solid", "bg-sky-deep", "bg-leaf-deep", "bg-gris"][i];
               return (
                 <li
                   key={step.title}
@@ -147,13 +147,13 @@ export default async function VolunteerPage({
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href={localePath(locale, "/volunteer/apply")}
-                className="btn tap inline-flex items-center rounded-full bg-ink px-8 py-4 text-lg font-bold text-paper transition-transform hover:scale-[1.03]"
+                className="btn btn-fuerte tap inline-flex items-center rounded-full px-8 py-4 text-lg font-bold transition-transform hover:scale-[1.03]"
               >
                 {c.cta}
               </Link>
               <a
                 href={ORG.phoneHref}
-                className="btn tap inline-flex items-center rounded-full border-2 border-ink px-7 py-4 text-base font-bold text-ink transition-transform hover:scale-[1.03]"
+                className="btn btn-linea tap inline-flex items-center rounded-full px-7 py-4 text-base font-bold transition-transform hover:scale-[1.03]"
               >
                 {ORG.phone}
               </a>

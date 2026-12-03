@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { localePath, type Locale } from "@/lib/i18n";
 import { t } from "@/content/copy";
-import SiteLogo, { CandidSeal } from "./SiteLogo";
+import { CandidSeal, LogoCompleto } from "./SiteLogo";
 import { ORG, FL_DISCLOSURE } from "@/content/site";
 import JudoFooter from "./JudoFooter";
 
@@ -22,33 +22,27 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
   const es = locale === "es";
 
   return (
-    <footer>
+    // Un `<div>` y no un `<footer>`: el pie de Judo de abajo ya trae su propio
+    // `<footer>`, y uno dentro de otro le presenta a un lector de pantalla dos
+    // "pies de página" anidados. El bloque de la fundación va como región con
+    // nombre, que es lo que es.
+    <div>
       {/* ── Bloque de la fundación ─────────────────────────────────────── */}
       {/* El fondo de garabatos va acá, como en el sitio actual: llena el pie
           sin competir con nada, porque en el pie no hay texto largo que leer.
           `isolate` y `relative` son para que la capa quede detrás del
           contenido y no encima de los enlaces. */}
-      <div className="relative isolate overflow-hidden border-t border-line bg-paper-warm">
-        <div aria-hidden="true" className="doodles text-paper" />
+      <section
+        aria-label={es ? "Datos de la fundación" : "Foundation details"}
+        className="relative isolate overflow-hidden bg-brand-soft"
+      >
+        {/* La trama mixta del manual, en blanco sobre el rosa: es exactamente
+            el pie del sitio que la fundación tiene hoy. */}
+        <div aria-hidden="true" className="trama trama-mixto text-paper" />
 
         <div className="relative mx-auto max-w-6xl px-4 pt-14 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-8">
-            <div className="flex items-center gap-4">
-              <SiteLogo className="h-20 w-20 shrink-0" />
-              <p className="leading-tight">
-                <span className="block font-[family-name:var(--font-display)] text-xl font-bold uppercase tracking-wide">
-                  <span className="text-brand-ink">A</span>
-                  <span className="text-leaf-ink">R</span>
-                  <span className="text-sky-ink">T</span>{" "}
-                  <span className="text-ink">FOUNDATION</span>
-                </span>
-                <span className="block text-sm text-ink-soft">
-                  {es
-                    ? "para personas con discapacidad"
-                    : "for people with disabilities"}
-                </span>
-              </p>
-            </div>
+            <LogoCompleto className="h-16 w-auto sm:h-20" />
 
             {/* El sello. Se lo ganaron: va donde se vea, no escondido.
                 Va SIN enlace a propósito: el sello oficial de Candid lleva al
@@ -162,7 +156,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
             {FL_DISCLOSURE}
           </p>
         </div>
-      </div>
+      </section>
 
       {/* ── Línea de Judo (regla fija del protocolo) ────────────────────── */}
       <JudoFooter
@@ -173,18 +167,20 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
             en: "Art without limits. Miami, Florida.",
             es: "Arte sin límites. Miami, Florida.",
           },
-          direccion: `${ORG.office.street}, ${ORG.office.city}, ${ORG.office.state} ${ORG.office.zip}`,
-          telefono: ORG.phone,
-          email: ORG.email,
-          instagram: ORG.social.instagram,
+          // La dirección, el teléfono y el correo NO se pasan: ya están en el
+          // bloque de arriba, y repetidos cien píxeles más abajo hacían que el
+          // pie pareciera dos pies pegados.
         }}
         enlaces={[
           { texto: { en: "Classes", es: "Clases" }, href: localePath(locale, "/classes") },
           { texto: { en: "Donate", es: "Donar" }, href: localePath(locale, "/donate") },
           { texto: { en: "Store", es: "Tienda" }, href: localePath(locale, "/store") },
           { texto: { en: "Volunteer", es: "Voluntariado" }, href: localePath(locale, "/volunteer") },
+          { texto: { en: "Blog", es: "Blog" }, href: localePath(locale, "/blog") },
+          { texto: { en: "Contact", es: "Contacto" }, href: localePath(locale, "/contact") },
           { texto: { en: "Accessibility", es: "Accesibilidad" }, href: localePath(locale, "/accessibility") },
           { texto: { en: "Terms", es: "Términos" }, href: localePath(locale, "/terms") },
+          { texto: { en: "Privacy", es: "Privacidad" }, href: localePath(locale, "/privacy") },
         ]}
         /* El pie de Judo viene oscuro de fábrica y acepta tema. Acá va claro,
            en el rosa de la fundación, por la misma razón que el resto del
@@ -194,13 +190,13 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
            el rosa claro que llevaba antes: sobre un fondo claro, aquel daba
            2.4:1 y el enlace desaparecía al pasarle el cursor por encima. */
         tema={{
-          fondo: "#fce2f2",
-          texto: "#161922",
-          tenue: "#4b5163",
-          acento: "#b3006b",
-          borde: "rgba(22,25,34,0.12)",
+          fondo: "#fce0f0",
+          texto: "#3d3d3c",
+          tenue: "#575756",
+          acento: "#b30062",
+          borde: "rgba(87,87,86,0.18)",
         }}
       />
-    </footer>
+    </div>
   );
 }

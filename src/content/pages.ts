@@ -82,7 +82,8 @@ const DICTS = {
       title: "Give a student a seat.",
       lead: "Materials, field trips, and paid seats for families who cannot cover the fee.",
       amountsTitle: "What an amount buys",
-      amountsNote: "Card payments arrive with Stripe. Meanwhile, call or write and we will tell you how.",
+      amountsNote: "Pick one and the form opens with the amount filled in. Any other amount works too.",
+      amountCta: "Give {amount}",
       amounts: [
         { amount: 2_500, buys: "Art supplies for one student, one month." },
         { amount: 5_000, buys: "Supplies for five students." },
@@ -91,10 +92,11 @@ const DICTS = {
       ],
       usesTitle: "Where it goes",
       receiptTitle: "For your taxes",
-      soonTitle: "Online donations are on the way.",
-      soonBody: "Until the payment account is open, the fastest way to give is to call.",
+      howTitle: "How to give today",
+      howBody:
+        "Tell us the amount and how to reach you. The foundation gets in touch to complete the gift and send your receipt. Or call the office and ask for donations.",
+      formCta: "Tell us your gift",
       callCta: "Call the foundation",
-      writeCta: "Write to us",
     },
 
     /* ── Tienda ─────────────────────────────────────────────────────────── */
@@ -113,10 +115,11 @@ const DICTS = {
       soldCount: "{n} sold",
       soldOne: "1 sold",
       soldOnLabel: "Sold on",
-      soonTitle: "Not for sale online yet.",
-      soonBody:
-        "The checkout arrives with the payment account. If a piece caught your eye, write to us and we will tell you about it.",
+      howTitle: "How to buy a piece",
+      howBody:
+        "Tell us which one caught your eye. The foundation writes back with the price and how to pick it up.",
       askCta: "Ask about a piece",
+      askThisCta: "Ask about this piece",
       restTitle: "Where the rest goes",
       restBody: "Materials, field trips, and seats for students who cannot pay.",
       byLabel: "by",
@@ -151,7 +154,6 @@ const DICTS = {
         "Same process, longer commitment, and a letter that speaks to the work, not just the hours.",
       cta: "Apply",
       formLead: "The form takes about ten minutes and you only fill it once.",
-      soon: "The form arrives soon. Meanwhile, write to us and we will start the process.",
     },
 
     /* ── Blog ───────────────────────────────────────────────────────────── */
@@ -161,13 +163,14 @@ const DICTS = {
       eyebrow: "From the foundation",
       title: "What is happening in the room.",
       lead: "Written by the people doing it, not by a marketing department.",
-      emptyTitle: "Nothing published yet.",
-      emptyBody:
-        "The foundation writes these from its own panel. When the first one goes up, it shows here.",
-      categoriesTitle: "What we will write about",
-      categories: ["Classes", "Students", "Events", "Volunteers", "The store"],
-      meanwhileTitle: "Meanwhile",
-      meanwhileBody: "The work goes up on Instagram and Facebook as it happens.",
+      readCta: "Read the article",
+      byLabel: "By",
+      minutes: "{n} min read",
+      backCta: "All articles",
+      moreTitle: "Keep reading",
+      galleryLabel: "Photos",
+      followTitle: "Between articles",
+      followBody: "The work goes up on Instagram and Facebook as it happens.",
     },
 
     /* ── Contacto ───────────────────────────────────────────────────────── */
@@ -179,6 +182,8 @@ const DICTS = {
       lead: "For registration, donations, volunteering, or a question about a piece.",
       callTitle: "Call",
       writeTitle: "Write",
+      formCta: "Write to us here",
+      emailLabel: "Or by email:",
       extLabel: "ext.",
       officeTitle: "The office",
       officeNote: "Mail, paperwork, appointments.",
@@ -292,7 +297,8 @@ const DICTS = {
       title: "Regálale un lugar a un estudiante.",
       lead: "Materiales, paseos, y lugares pagados para familias que no pueden cubrir la cuota.",
       amountsTitle: "Qué compra cada monto",
-      amountsNote: "Los pagos con tarjeta llegan con Stripe. Mientras tanto, llama o escribe y te decimos cómo.",
+      amountsNote: "Elige uno y el formulario se abre con el monto puesto. Cualquier otro monto también sirve.",
+      amountCta: "Donar {amount}",
       amounts: [
         { amount: 2_500, buys: "Materiales de arte para un estudiante, un mes." },
         { amount: 5_000, buys: "Materiales para cinco estudiantes." },
@@ -301,8 +307,10 @@ const DICTS = {
       ],
       usesTitle: "A dónde va",
       receiptTitle: "Para tus impuestos",
-      soonTitle: "Las donaciones en línea vienen en camino.",
-      soonBody: "Hasta que abra la cuenta de pagos, lo más rápido es llamar.",
+      howTitle: "Cómo donar hoy",
+      howBody:
+        "Dinos el monto y cómo ubicarte. La fundación se pone en contacto para completar la donación y enviarte el recibo. O llama a la oficina y pregunta por donaciones.",
+      formCta: "Cuéntanos tu donación",
       callCta: "Llamar a la fundación",
       writeCta: "Escríbenos",
     },
@@ -323,10 +331,11 @@ const DICTS = {
       soldCount: "{n} vendidas",
       soldOne: "1 vendida",
       soldOnLabel: "Vendida el",
-      soonTitle: "Todavía no se venden en línea.",
-      soonBody:
-        "El pago llega con la cuenta de cobros. Si una pieza te gustó, escríbenos y te contamos de ella.",
+      howTitle: "Cómo comprar una pieza",
+      howBody:
+        "Dinos cuál te gustó. La fundación te responde con el precio y cómo retirarla.",
       askCta: "Preguntar por una pieza",
+      askThisCta: "Preguntar por esta pieza",
       restTitle: "A dónde va el resto",
       restBody: "Materiales, paseos, y lugares para estudiantes que no pueden pagar.",
       byLabel: "de",
@@ -361,7 +370,6 @@ const DICTS = {
         "El mismo proceso, más compromiso, y una carta que habla del trabajo, no solo de las horas.",
       cta: "Postularme",
       formLead: "El formulario toma unos diez minutos y se llena una sola vez.",
-      soon: "El formulario llega pronto. Mientras tanto, escríbenos y arrancamos el proceso.",
     },
 
     /* ── Blog ───────────────────────────────────────────────────────────── */
@@ -371,13 +379,14 @@ const DICTS = {
       eyebrow: "Desde la fundación",
       title: "Lo que pasa en el salón.",
       lead: "Escrito por quienes lo hacen, no por un departamento de marketing.",
-      emptyTitle: "Todavía no hay nada publicado.",
-      emptyBody:
-        "La fundación los escribe desde su propio panel. Cuando suba el primero, aparece acá.",
-      categoriesTitle: "De qué vamos a escribir",
-      categories: ["Clases", "Estudiantes", "Eventos", "Voluntarios", "La tienda"],
-      meanwhileTitle: "Mientras tanto",
-      meanwhileBody: "El trabajo sube a Instagram y Facebook a medida que pasa.",
+      readCta: "Leer el artículo",
+      byLabel: "Por",
+      minutes: "{n} min de lectura",
+      backCta: "Todos los artículos",
+      moreTitle: "Sigue leyendo",
+      galleryLabel: "Fotos",
+      followTitle: "Entre un artículo y otro",
+      followBody: "El trabajo sube a Instagram y Facebook a medida que pasa.",
     },
 
     /* ── Contacto ───────────────────────────────────────────────────────── */
@@ -389,6 +398,8 @@ const DICTS = {
       lead: "Para inscripciones, donaciones, voluntariado, o una pregunta sobre una pieza.",
       callTitle: "Llamar",
       writeTitle: "Escribir",
+      formCta: "Escríbenos por acá",
+      emailLabel: "O por correo:",
       extLabel: "ext.",
       officeTitle: "La oficina",
       officeNote: "Correo, papeles, citas.",

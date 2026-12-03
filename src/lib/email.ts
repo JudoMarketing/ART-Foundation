@@ -15,6 +15,8 @@ import { ORG } from "@/content/site";
  *   rojizo   → estudiantes nuevos
  *   azul     → ventas de la tienda
  *   amarillo → solicitudes de ayuda con el pago
+ *   gris     → mensajes generales del formulario de contacto
+ *   morado   → alguien que quiere donar
  *
  * El rojizo es un carmín, no el rojo puro: en este sitio el rojo pleno ya
  * significa "esto ya no" (el precio tachado, el sello de VENDIDO) y usarlo
@@ -32,7 +34,14 @@ import { ORG } from "@/content/site";
  * imágenes, y hay filtros de spam que castigan al que solo trae HTML.
  */
 
-export type TipoAviso = "voluntario" | "estudiante" | "venta" | "financiamiento";
+export type TipoAviso =
+  | "voluntario"
+  | "estudiante"
+  | "venta"
+  | "financiamiento"
+  | "contacto"
+  | "obra"
+  | "donacion";
 
 /**
  * Cada tipo con su franja, y con el color de letra que esa franja aguanta.
@@ -50,6 +59,13 @@ const COLORES: Record<
   estudiante: { franja: "#c2185b", letra: "#ffffff", etiqueta: "ESTUDIANTE NUEVO" },
   venta: { franja: "#00607f", letra: "#ffffff", etiqueta: "VENTA" },
   financiamiento: { franja: "#f2c200", letra: "#161922", etiqueta: "AYUDA CON EL PAGO" },
+  // Los tres que llegan del formulario de contacto. El mensaje general va en
+  // gris porque es el único sin urgencia propia. La consulta por una obra va
+  // en el azul de las ventas, que es en lo que puede terminar. La donación va
+  // en morado, que no se parece a ninguno de los otros.
+  contacto: { franja: "#575756", letra: "#ffffff", etiqueta: "MENSAJE DEL SITIO" },
+  obra: { franja: "#00607f", letra: "#ffffff", etiqueta: "CONSULTA POR UNA OBRA" },
+  donacion: { franja: "#6a3d9a", letra: "#ffffff", etiqueta: "QUIERE DONAR" },
 };
 
 export type Campo = { etiqueta: string; valor: string };

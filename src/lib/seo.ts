@@ -51,6 +51,8 @@ export const RUTAS = [
   "/blog",
   "/contact",
   "/terms",
+  "/privacy",
+  "/accessibility",
 ] as const;
 
 export type Ruta = (typeof RUTAS)[number];

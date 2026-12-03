@@ -18,6 +18,10 @@ pedir la cuenta de Stripe mientras estamos en lo visual.
 | Métricas | El sitio **no** reporta al panel de Judo. Solo apagar y prender. |
 | Barra de idiomas | Con banderas: EE. UU. e España, las mismas del sitio actual. |
 | Consentimiento de imagen | Sí / No en cada inscripción. Si es No, se le explica lo de los eventos públicos. |
+| Logo en vector | Sacado del manual de marca (PDF). `public/marca/logo.svg` y `simbolo.svg`. |
+| Paleta | La del manual de marca, en sus tintes pastel. Ver `docs/MARCA.md`. |
+| Blog | Migrados los 6 artículos propios del WordPress, en inglés y español, cada uno con su 301. |
+| Donar y Tienda sin cobro | Ya no terminan en un cartel: llevan al formulario de contacto con el monto o la pieza puestos. |
 
 ---
 
@@ -143,6 +147,35 @@ consentimientos cubren a cada persona que aparece.
 Si alguna familia no autorizó, se borra esa entrada de `content/fotos.ts` y se
 pone otra: cada foto vive en una lista justamente para que sacar una sea
 borrar una línea y no ir a buscarla por catorce plantillas.
+
+Lo mismo vale para las **dieciocho fotos de los artículos del blog**
+(`public/blog/`, descritas en `src/content/blog.ts`): son las que acompañaban
+a esos artículos en el WordPress, y en varias hay menores.
+
+---
+
+## 📝 El blog: tres cosas para que la fundación decida
+
+1. **"How art transforms us" no se migró.** El artículo empieza diciendo que
+   es contenido tomado de la American Psychological Association. Volver a
+   publicarlo en un sitio nuevo es republicar algo ajeno. Si la fundación
+   tiene permiso escrito de la APA, se agrega en diez minutos. Su dirección
+   vieja redirige al índice del blog.
+2. **Las portadas de banco de imágenes no vinieron** (el corazón de
+   rompecabezas, la mujer pintando, el niño escribiendo). Cuatro artículos
+   salen con un bloque de color y la trama de la marca. Si la fundación manda
+   una foto propia para cada uno, se pone.
+3. **Los textos están tal cual los escribieron sus autores**, guiones largos
+   incluidos. Son artículos firmados y no se editaron.
+
+---
+
+## ✉️ Para que los formularios entreguen correo
+
+Los cuatro formularios (inscripción, voluntariado, ayuda con la cuota y
+contacto) mandan por Resend. Sin `RESEND_API_KEY` y `EMAIL_FROM` en Vercel
+**ninguno entrega**: la persona ve "No se pudo enviar, llama al…". Ver
+`docs/VERCEL.md`.
 
 ---
 

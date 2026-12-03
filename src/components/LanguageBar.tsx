@@ -59,11 +59,24 @@ const FLAGS: Record<Locale, () => React.ReactElement> = {
 export default function LanguageBar({ locale }: { locale: Locale }) {
   const pathname = usePathname() || "/";
 
-  /** La misma página en el otro idioma, conservando la ruta. */
+  /**
+   * La misma página en el otro idioma, conservando la ruta.
+   *
+   * ⚠️ Acá hubo un fallo que dejó el cambio de idioma roto en TODAS las páginas
+   * en inglés, y no se veía a simple vista porque en español andaba.
+   *
+   * El inglés vive en la raíz (`/classes`) pero por dentro el middleware lo
+   * reescribe a `/en/classes`, y `usePathname()` devuelve la ruta de adentro,
+   * no la que ve la persona. El código solo sabía quitar `/es`, así que desde
+   * una página en inglés armaba `/en/classes` (que no existe: 404) y
+   * `/es/en/classes` (404 también).
+   *
+   * Ahora se quita cualquiera de los dos prefijos antes de armar el enlace. Lo
+   * encontró el rastreo de enlaces, que prueba cada `href` de cada página en
+   * los dos idiomas; está en `scripts/auditar-enlaces.mjs`.
+   */
   function hrefFor(target: Locale): string {
-    const bare = pathname.startsWith("/es")
-      ? pathname.slice(3) || "/"
-      : pathname;
+    const bare = pathname.replace(/^\/(?:en|es)(?=\/|$)/, "") || "/";
     return target === DEFAULT_LOCALE ? bare : `/es${bare === "/" ? "" : bare}`;
   }
 
@@ -85,7 +98,7 @@ export default function LanguageBar({ locale }: { locale: Locale }) {
                   "tap inline-flex items-center gap-2 rounded-full px-2.5 py-1.5",
                   "text-sm font-semibold transition-colors",
                   active
-                    ? "bg-ink text-paper"
+                    ? "bg-brand-20 text-brand-deep"
                     : "text-ink-soft hover:bg-brand-soft hover:text-brand-ink",
                 ].join(" ")}
               >

@@ -43,7 +43,7 @@ export default async function AboutPage({
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="paper" imagen="naturaleza-01" />
+      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="brand" foto="adultos-en-taller" locale={locale} />
 
       {/* Los tres números. Van solos, grandes, sin párrafo alrededor: un año
           y un registro dicen más de una fundación que tres frases sobre su
@@ -159,13 +159,13 @@ export default async function AboutPage({
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href={localePath(locale, "/classes")}
-              className="btn tap inline-flex items-center rounded-full bg-ink px-8 py-4 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
+              className="btn btn-fuerte tap inline-flex items-center rounded-full px-8 py-4 text-base font-bold transition-transform hover:scale-[1.03]"
             >
               {c.ctaClasses}
             </Link>
             <Link
               href={localePath(locale, "/donate")}
-              className="btn tap inline-flex items-center rounded-full bg-brand-solid px-8 py-4 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
+              className="btn btn-suave tap inline-flex items-center rounded-full px-8 py-4 text-base font-bold transition-transform hover:scale-[1.03]"
             >
               {c.ctaDonate}
             </Link>

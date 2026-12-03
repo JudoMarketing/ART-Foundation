@@ -35,7 +35,7 @@ import {
 } from "@/components/ArtIcons";
 import ClassPicker from "@/components/ClassPicker";
 import Foto from "@/components/Foto";
-import HeroVideo from "@/components/HeroVideo";
+import { CandidSeal } from "@/components/SiteLogo";
 import SoldSticker from "@/components/SoldSticker";
 
 /** 13:00 → "1:00 PM" / "1:00 p. m." según el idioma. */
@@ -128,13 +128,16 @@ export default async function HomePage({
           que cambia solo se lleva el texto antes de que alguien lo termine de
           leer. */}
       <section className="relative isolate overflow-hidden bg-brand-soft">
-        <div aria-hidden="true" className="doodles text-paper" />
+        <div aria-hidden="true" className="trama trama-mixto text-paper" />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-28">
           <div>
             <p className="rotulo text-ink-soft">{c.hero.eyebrow}</p>
             <h1 className="mt-5 text-5xl leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
-              {c.hero.title}
+              {/* Una sola palabra del titular lleva el color de la marca
+                  (regla de la casa): dirige el ojo sin gritar. */}
+              {c.hero.titleBefore}{" "}
+              <span className="text-brand-ink">{c.hero.titleHighlight}</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
               {c.hero.lead}
@@ -147,13 +150,13 @@ export default async function HomePage({
                   el precio, y recién ahí se inscribe. */}
               <a
                 href="#clases"
-                className="btn tap inline-flex items-center rounded-full bg-ink px-8 py-4 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
+                className="btn btn-fuerte tap inline-flex items-center rounded-full px-8 py-4 text-base font-bold transition-transform hover:scale-[1.03]"
               >
                 {c.hero.primary}
               </a>
               <Link
                 href={localePath(locale, "/donate")}
-                className="btn tap inline-flex items-center rounded-full bg-brand-solid px-8 py-4 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
+                className="btn btn-suave tap inline-flex items-center rounded-full px-8 py-4 text-base font-bold transition-transform hover:scale-[1.03]"
               >
                 {c.hero.secondary}
               </Link>
@@ -176,23 +179,29 @@ export default async function HomePage({
             </ul>
           </div>
 
-          {/* El panel del video. `aspect-4/5` en pantalla chica y `4/3` en
-              grande: vertical acompaña a una columna angosta, apaisado a una
-              ancha, y en los dos casos la altura sale de la proporción y no
-              de un número fijo, así que nunca hay una franja vacía debajo. */}
-          <div className="relative aspect-4/5 overflow-hidden rounded-[--radius-card] shadow-lg sm:aspect-video lg:aspect-4/5">
-            {/* `poster` es la foto que se ve mientras el video baja, y la que
-                se queda si el video no llega nunca. Sin ella, ese hueco lo
-                llenaba el fondo pintado: bonito, pero sin nadie adentro.
-                Con la foto, lo primero que ve quien entra desde un teléfono
-                con mala señal es un salón de clase lleno de gente, que es
-                exactamente lo que la fundación necesita mostrar. */}
-            <HeroVideo
-              src={process.env.NEXT_PUBLIC_HERO_VIDEO_URL || "/video/hero.mp4"}
-              poster="/fotos/clase-taller-lleno.webp"
-              labelPlay={c.hero.playVideo}
-              labelPause={c.hero.pauseVideo}
+          {/* La foto de un salón lleno, no el video.
+              El video de portada es de teatro, con la sala a oscuras: en una
+              portada rosa pálido quedaba como un rectángulo negro, que es
+              justo lo que la clienta pidió sacar. La foto dice lo mismo (acá
+              se hace arte, y hay gente) con la luz del sitio. El componente
+              del video sigue en el repo por si llega uno filmado de día. */}
+          <div className="relative">
+            <Foto
+              slug="clase-taller-lleno"
+              locale={locale}
+              aspect="aspect-4/3 lg:aspect-4/5"
+              className="card rounded-[--radius-card]"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              priority
             />
+            {/* El ancla de confianza, pegada a la portada (regla de la casa):
+                un dato real y comprobable, no un adjetivo. */}
+            <p className="card absolute -bottom-5 left-4 right-4 flex items-center gap-3 rounded-[--radius-card] bg-paper px-4 py-3 sm:left-auto sm:right-6 sm:max-w-xs">
+              <CandidSeal className="h-14 w-auto shrink-0" />
+              <span className="text-sm font-semibold leading-snug text-ink">
+                {c.hero.trust}
+              </span>
+            </p>
           </div>
         </div>
       </section>
@@ -440,7 +449,7 @@ export default async function HomePage({
                 href={ORG.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn tap inline-flex items-center gap-2.5 rounded-full bg-paper px-6 py-3 text-base font-bold text-ink transition-transform hover:scale-[1.03]"
+                className="btn btn-linea tap inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-base font-bold transition-transform hover:scale-[1.03]"
               >
                 <IconInstagram className="h-5 w-5" />
                 Instagram
@@ -449,14 +458,14 @@ export default async function HomePage({
                 href={ORG.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn tap inline-flex items-center gap-2.5 rounded-full bg-paper px-6 py-3 text-base font-bold text-ink transition-transform hover:scale-[1.03]"
+                className="btn btn-linea tap inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-base font-bold transition-transform hover:scale-[1.03]"
               >
                 <IconFacebook className="h-5 w-5" />
                 Facebook
               </a>
               <Link
                 href={localePath(locale, "/blog")}
-                className="btn tap inline-flex items-center gap-2.5 rounded-full border-2 border-paper/70 px-6 py-3 text-base font-bold text-ink transition-transform hover:scale-[1.03]"
+                className="btn btn-linea tap inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-base font-bold transition-transform hover:scale-[1.03]"
               >
                 <IconBlog className="h-5 w-5" />
                 {c.nav.blog}
@@ -466,7 +475,7 @@ export default async function HomePage({
 
           <Link
             href={localePath(locale, "/donate")}
-            className="btn tap mt-10 inline-flex items-center rounded-full bg-brand-solid px-8 py-4 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
+            className="btn btn-fuerte tap mt-10 inline-flex items-center rounded-full px-8 py-4 text-base font-bold transition-transform hover:scale-[1.03]"
           >
             {c.donate.cta}
           </Link>
@@ -479,7 +488,7 @@ export default async function HomePage({
           sin leer, que es como se miran estas dos tarjetas de verdad. */}
       <section className="paper-grain bg-paper-warm">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-24 sm:px-6 md:grid-cols-2">
-          <article className="card card-lift overflow-hidden rounded-[--radius-card] border-2 border-sun bg-paper">
+          <article className="card card-lift overflow-hidden rounded-[--radius-card] bg-paper">
             {/* La pared de la galería. Antes eran tres marcos dibujados;
                 ahora son tres cuadros de verdad. Van con `aria-hidden`
                 porque la galería de arriba ya los describe uno por uno: que

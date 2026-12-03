@@ -65,7 +65,7 @@ export function IconPalette({ className }: IconProps) {
       />
       <circle cx="22" cy="28" r="3.2" fill="var(--color-brand)" />
       <circle cx="31" cy="24.5" r="3.2" fill="var(--color-sky)" />
-      <circle cx="40" cy="27" r="3.2" fill="var(--color-sun)" />
+      <circle cx="40" cy="27" r="3.2" fill="var(--color-brand-40)" />
       <circle cx="23" cy="37" r="3.2" fill="var(--color-ink)" />
       <Squiggles y={62} flip />
     </svg>
@@ -86,7 +86,7 @@ export function IconMask({ className }: IconProps) {
       />
       <path d="M18 29c2.5-2.5 6-2.5 8.5 0" fill="none" stroke="var(--color-paper)" strokeWidth="3" strokeLinecap="round" />
       <path d="M37.5 29c2.5-2.5 6-2.5 8.5 0" fill="none" stroke="var(--color-paper)" strokeWidth="3" strokeLinecap="round" />
-      <path d="M50 18l2.5 4.5L57 25l-4.5 2.5L50 32l-2.5-4.5L43 25l4.5-2.5Z" fill="var(--color-sun)" stroke="var(--color-ink)" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M50 18l2.5 4.5L57 25l-4.5 2.5L50 32l-2.5-4.5L43 25l4.5-2.5Z" fill="var(--color-brand-40)" stroke="var(--color-ink)" strokeWidth="1.6" strokeLinejoin="round" />
       <Squiggles y={62} flip />
     </svg>
   );
@@ -102,7 +102,7 @@ export function IconNotes({ className }: IconProps) {
         <path d="M42 15v20" fill="none" strokeLinecap="round" />
         <path d="M26 18c0-2 8-3 16-3v6c-8 0-16 1-16 3Z" fill="var(--color-sky)" />
         <ellipse cx="21" cy="39" rx="6" ry="5" fill="var(--color-brand)" />
-        <ellipse cx="37" cy="36" rx="6" ry="5" fill="var(--color-sun)" />
+        <ellipse cx="37" cy="36" rx="6" ry="5" fill="var(--color-brand-40)" />
       </g>
       <Squiggles y={62} flip />
     </svg>
@@ -201,7 +201,7 @@ export function IconStanding({ className }: IconProps) {
         <path d={body} fill="none" stroke="var(--color-ink)" strokeWidth="11" />
         <path d={body} fill="none" stroke="var(--color-sky)" strokeWidth="6" />
         <circle cx="32" cy="14" r="8" fill="var(--color-sky)" stroke="var(--color-ink)" strokeWidth="3.5" />
-        <circle cx="49" cy="12" r="3.4" fill="var(--color-sun)" stroke="var(--color-ink)" strokeWidth="2.5" />
+        <circle cx="49" cy="12" r="3.4" fill="var(--color-brand-40)" stroke="var(--color-ink)" strokeWidth="2.5" />
       </g>
     </svg>
   );
@@ -266,7 +266,7 @@ function Brush({ tip }: { tip: string }) {
   return (
     <g strokeLinecap="round" strokeLinejoin="round">
       <path d="M32 60V30" fill="none" stroke="var(--color-ink)" strokeWidth="9" />
-      <path d="M32 60V30" fill="none" stroke="var(--color-sun)" strokeWidth="4.5" />
+      <path d="M32 60V30" fill="none" stroke="var(--color-brand-40)" strokeWidth="4.5" />
       <rect x="26" y="23" width="12" height="8" rx="2" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="2.8" />
       <path
         d="M32 4c4.5 6.5 6 11 6 14.5 0 3.4-2.7 5.5-6 5.5s-6-2.1-6-5.5C26 15 27.5 10.5 32 4Z"
@@ -296,7 +296,7 @@ export function IconPaintTube({ className }: IconProps) {
   return (
     <svg viewBox="0 0 64 64" className={`${BASE} ${className ?? ""}`} aria-hidden="true" focusable="false">
       <g stroke="var(--color-ink)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M24 20h20l4 30c.4 3-2 5-5 5H25c-3 0-5.4-2-5-5l4-30Z" fill="var(--color-sun)" />
+        <path d="M24 20h20l4 30c.4 3-2 5-5 5H25c-3 0-5.4-2-5-5l4-30Z" fill="var(--color-brand-40)" />
         <path d="M27 13h14v7H27z" fill="var(--color-paper)" />
         <path d="M30 6h8v7h-8z" fill="var(--color-brand)" />
         <path d="M27 34h14" fill="none" strokeWidth="2" opacity="0.55" />
@@ -315,7 +315,7 @@ export function IconGuitarBody({ className }: IconProps) {
     <svg viewBox="0 0 64 64" className={`${BASE} ${className ?? ""}`} aria-hidden="true" focusable="false">
       <g strokeLinecap="round" strokeLinejoin="round">
         <path d="M32 22V8" fill="none" stroke="var(--color-ink)" strokeWidth="9" />
-        <path d="M32 22V8" fill="none" stroke="var(--color-sun)" strokeWidth="4.5" />
+        <path d="M32 22V8" fill="none" stroke="var(--color-brand-40)" strokeWidth="4.5" />
         <rect x="26" y="2" width="12" height="8" rx="2.5" fill="var(--color-ink)" />
         <path
           d="M32 20c5.5 0 9 3.5 9 8 0 3.5-2.5 5.5-2.5 8s5.5 5 5.5 12c0 8.5-5.5 14-12 14s-12-5.5-12-14c0-7 5.5-9.5 5.5-12S23 31.5 23 28c0-4.5 3.5-8 9-8Z"
@@ -348,7 +348,7 @@ export function IconVan({ className }: IconProps) {
   return (
     <svg viewBox="0 0 64 64" className={`${BASE} ${className ?? ""}`} aria-hidden="true" focusable="false">
       <g stroke="var(--color-ink)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 24h30l12 9h10v14H6V24Z" fill="var(--color-sun)" />
+        <path d="M6 24h30l12 9h10v14H6V24Z" fill="var(--color-brand-40)" />
         <path d="M11 28h9v8h-9z" fill="var(--color-paper)" />
         <path d="M25 28h9v8h-9z" fill="var(--color-paper)" />
         <path d="M38 28h5l7 5h-12v-5Z" fill="var(--color-paper)" />
@@ -409,7 +409,7 @@ export function IconCoinHand({ className }: IconProps) {
   return (
     <svg viewBox="0 0 64 64" className={`${BASE} ${className ?? ""}`} aria-hidden="true" focusable="false">
       <g strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="32" cy="19" r="11.5" fill="var(--color-sun)" stroke="var(--color-ink)" strokeWidth="3" />
+        <circle cx="32" cy="19" r="11.5" fill="var(--color-brand-40)" stroke="var(--color-ink)" strokeWidth="3" />
         <path
           d="M32 11v16M28 15h5.5a2.8 2.8 0 0 1 0 5.5h-3a2.8 2.8 0 0 0 0 5.5H36"
           fill="none"
@@ -428,7 +428,7 @@ export function IconSpark({ className }: IconProps) {
   return (
     <svg viewBox="0 0 64 64" className={`${BASE} ${className ?? ""}`} aria-hidden="true" focusable="false">
       <g stroke="var(--color-ink)" strokeWidth="2.5" strokeLinejoin="round">
-        <path d="M32 8l6 16 16 6-16 6-6 16-6-16-16-6 16-6 6-16Z" fill="var(--color-sun)" />
+        <path d="M32 8l6 16 16 6-16 6-6 16-6-16-16-6 16-6 6-16Z" fill="var(--color-brand-40)" />
       </g>
     </svg>
   );
@@ -438,7 +438,7 @@ export function IconSpark({ className }: IconProps) {
 export function IconCoin({ className }: IconProps) {
   return (
     <svg viewBox="0 0 32 32" className={`${BASE} ${className ?? ""}`} aria-hidden="true" focusable="false">
-      <circle cx="16" cy="16" r="13" fill="var(--color-sun)" stroke="var(--color-ink)" strokeWidth="2.5" />
+      <circle cx="16" cy="16" r="13" fill="var(--color-brand-40)" stroke="var(--color-ink)" strokeWidth="2.5" />
       <path
         d="M16 8v16M13 12h5a2.5 2.5 0 0 1 0 5h-4a2.5 2.5 0 0 0 0 5h5"
         fill="none"
@@ -463,10 +463,10 @@ export function IconFramedArt({ className, art = 0 }: IconProps & { art?: 0 | 1 
     </g>,
     <g key="1">
       <path d="M14 44c6-15 12-15 18 0s12 15 18 0" fill="none" stroke="var(--color-leaf)" strokeWidth="5.5" strokeLinecap="round" />
-      <circle cx="44" cy="23" r="5.5" fill="var(--color-sun)" />
+      <circle cx="44" cy="23" r="5.5" fill="var(--color-brand-40)" />
     </g>,
     <g key="2">
-      <path d="M13 48l11-22 8 13 6-7 9 16z" fill="var(--color-sun)" />
+      <path d="M13 48l11-22 8 13 6-7 9 16z" fill="var(--color-brand-40)" />
       <circle cx="23" cy="21" r="4.5" fill="var(--color-brand)" />
     </g>,
   ][art];
@@ -544,7 +544,7 @@ export function IconCertificate({ className }: IconProps) {
       <g stroke="var(--color-ink)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="10" y="8" width="40" height="42" rx="3" fill="var(--color-paper)" />
         <path d="M18 20h20M18 28h24M18 36h14" fill="none" strokeWidth="2.5" opacity="0.6" />
-        <circle cx="44" cy="44" r="9" fill="var(--color-sun)" />
+        <circle cx="44" cy="44" r="9" fill="var(--color-brand-40)" />
         <path d="M40 56l4-6 4 6-4-2-4 2Z" fill="var(--color-brand)" />
       </g>
     </svg>

@@ -64,7 +64,7 @@ export default async function ClassesPage({
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="paper" imagen="kandinsky-ko" />
+      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="leaf" foto="clase-joven-pintando" locale={locale} />
 
       {/* El sábado como línea de tiempo, no como tres tarjetas.
           Tres cajas iguales dicen "hay tres clases". Una línea con horas

@@ -60,7 +60,7 @@ export default async function DonatePage({
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="ink" imagen="naturaleza-05">
+      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="brand" foto="entrega-de-cuadro" locale={locale}>
         <div className="coin-flow max-w-3xl" aria-hidden="true">
           {COINS.map((delay, i) => (
             <span
@@ -92,14 +92,22 @@ export default async function DonatePage({
                 la cifra, siempre en el magenta de la marca. Se leen como una
                 escala, no como cuatro opciones sueltas. */}
             {c.amounts.map((a) => (
-              <li
-                key={a.amount}
-                className="card card-lift rounded-[--radius-card] bg-paper p-7"
-              >
-                <p className="font-display text-5xl text-brand-ink">
-                  {formatPrice(a.amount, locale)}
-                </p>
-                <p className="mt-4 text-ink-soft">{a.buys}</p>
+              <li key={a.amount} className="flex">
+                {/* La tarjeta entera lleva al formulario con el monto ya
+                    puesto. Antes era un cartel: mostraba cuatro cifras y no
+                    se podía hacer nada con ninguna. */}
+                <Link
+                  href={`${localePath(locale, "/contact")}?topic=donation&amount=${a.amount / 100}#escribir`}
+                  className="card card-lift flex w-full flex-col rounded-[--radius-card] bg-paper p-7"
+                >
+                  <span className="font-display text-5xl text-brand-ink">
+                    {formatPrice(a.amount, locale)}
+                  </span>
+                  <span className="mt-4 block text-ink-soft">{a.buys}</span>
+                  <span className="btn btn-suave mt-auto inline-flex self-start rounded-full px-5 py-2.5 text-sm font-bold [margin-block-start:1.5rem]">
+                    {c.amountCta.replace("{amount}", formatPrice(a.amount, locale))}
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -154,26 +162,27 @@ export default async function DonatePage({
         </div>
       </section>
 
-      {/* Cómo donar hoy, mientras no hay cobro en línea. Decirlo claro es
-          mejor que un botón que no lleva a ningún lado. */}
+      {/* Cómo donar hoy. No hay cobro con tarjeta en el sitio, así que el
+          camino es dejar la intención y que la fundación llame. Se dice cómo
+          es, sin prometer lo que todavía no está. */}
       <section className="relative bg-brand-soft">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <div className="card rounded-[--radius-card] bg-paper p-10">
-            <h2 className="text-3xl font-bold sm:text-4xl">{c.soonTitle}</h2>
-            <p className="mt-4 text-lg text-ink-soft">{c.soonBody}</p>
+          <div className="card rounded-[--radius-card] bg-paper p-8 sm:p-10">
+            <h2 className="text-3xl sm:text-4xl">{c.howTitle}</h2>
+            <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.howBody}</p>
 
             <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href={`${localePath(locale, "/contact")}?topic=donation#escribir`}
+                className="btn btn-fuerte tap inline-flex items-center rounded-full px-8 py-4 text-base font-bold"
+              >
+                {c.formCta}
+              </Link>
               <a
                 href={ORG.phoneHref}
-                className="btn tap inline-flex items-center rounded-full bg-ink px-8 py-4 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
+                className="btn btn-linea tap inline-flex items-center rounded-full px-8 py-4 text-base font-bold"
               >
                 {c.callCta} · {ORG.phone}
-              </a>
-              <a
-                href={`mailto:${ORG.email}`}
-                className="btn tap inline-flex items-center rounded-full border-2 border-ink px-8 py-4 text-base font-bold text-ink transition-transform hover:scale-[1.03]"
-              >
-                {c.writeCta}
               </a>
             </div>
           </div>
@@ -202,7 +211,7 @@ export default async function DonatePage({
                 href={ORG.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn tap inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
+                className="btn btn-linea tap inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-base font-bold transition-transform hover:scale-[1.03]"
               >
                 <IconInstagram className="h-5 w-5" />
                 Instagram
@@ -211,14 +220,14 @@ export default async function DonatePage({
                 href={ORG.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn tap inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
+                className="btn btn-linea tap inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-base font-bold transition-transform hover:scale-[1.03]"
               >
                 <IconFacebook className="h-5 w-5" />
                 Facebook
               </a>
               <Link
                 href={localePath(locale, "/blog")}
-                className="btn tap inline-flex items-center gap-2.5 rounded-full border-2 border-ink px-6 py-3 text-base font-bold text-ink transition-transform hover:scale-[1.03]"
+                className="btn btn-linea tap inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-base font-bold transition-transform hover:scale-[1.03]"
               >
                 <IconBlog className="h-5 w-5" />
                 {home.nav.blog}

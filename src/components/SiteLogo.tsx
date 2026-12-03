@@ -1,18 +1,21 @@
 /**
  * El logo de la fundación.
  *
- * ⚠️ **Es una reconstrucción, no el archivo original.** El dueño lo mandó
- * como imagen; el vectorial oficial sigue pendiente (`docs/PENDIENTES.md`).
- * El marco de esquinas está sacado a medida y es exacto, es la parte que da
- * la identidad, y la que se repite en los fondos. Las letras se dibujan con
- * la tipografía del sistema y **se ven parecidas, no idénticas**: la del logo
- * original es otra.
+ * ✅ **Ya es el archivo real.** Salió del manual de marca (SRP, octubre 2023):
+ * el vectorial de las páginas 3 y 4, recortado y sin tocar. Vive en
+ * `public/marca/logo.svg` (el largo, con el nombre) y
+ * `public/marca/simbolo.svg` (el cuadrado solo).
  *
- * Cuando llegue el SVG bueno, se reemplaza este archivo y nada más: el resto
- * del sitio ya usa este componente y no sabe cómo está hecho por dentro.
+ * Hasta ahora esto era una reconstrucción dibujada a mano con la tipografía
+ * del sistema, que se parecía y no era. Lo que se usa en el sitio son los dos
+ * componentes de abajo; `LogoMark` y `CandidSeal` siguen siendo dibujos
+ * propios porque no vienen en el manual.
  *
- * El marco solo (`<Marco />`) sirve además como sello y como motivo de fondo.
+ * Zona de protección (página 5 del manual): un módulo libre alrededor, que es
+ * más o menos el alto de la letra A. Por eso el logo nunca va pegado a otro
+ * elemento: lleva su aire en la plantilla que lo usa.
  */
+import Image from "next/image";
 
 type Props = { className?: string };
 
@@ -37,60 +40,36 @@ function Marco({ color = GRIS }: { color?: string }) {
 }
 
 /**
- * El logotipo completo: marco, ART en tres colores y xpwd debajo.
+ * El símbolo cuadrado: ART xpwd dentro del marco.
  *
- * El texto de verdad va en un `<title>`, no dibujado: un lector de pantalla
- * tiene que oír el nombre de la fundación, no "imagen".
+ * `alt=""` cuando va al lado del nombre escrito (para que el lector de
+ * pantalla no lo diga dos veces) se resuelve en quien lo usa con `aria-hidden`.
  */
 export default function SiteLogo({ className }: Props) {
   return (
-    <svg
-      viewBox="0 0 100 100"
+    <Image
+      src="/marca/simbolo.svg"
+      alt="ARTxpwd"
+      width={378}
+      height={378}
+      unoptimized
       className={className}
-      role="img"
-      aria-label="ARTxpwd"
-    >
-      <Marco />
+    />
+  );
+}
 
-      {/* `textLength` con `spacingAndGlyphs` es lo que hace que esto sea
-          fiable. Sin eso, el ancho del texto depende de la tipografía que
-          tenga instalada quien mira: en una máquina entra justo y en otra se
-          sale del marco. Con textLength el navegador estira o comprime hasta
-          el ancho exacto que le pido, y el logo mide siempre lo mismo. */}
-      <text
-        x="50"
-        y="47"
-        textAnchor="middle"
-        textLength="54"
-        lengthAdjust="spacingAndGlyphs"
-        fontFamily="var(--font-body)"
-        fontSize="28"
-        fontWeight="800"
-      >
-        <tspan fill="var(--color-brand)">A</tspan>
-        <tspan fill="var(--color-leaf)">R</tspan>
-        <tspan fill="var(--color-sky)">T</tspan>
-      </text>
-
-      <text
-        x="50"
-        y="75"
-        textAnchor="middle"
-        textLength="50"
-        lengthAdjust="spacingAndGlyphs"
-        fontFamily="var(--font-body)"
-        fontSize="24"
-        fontWeight="500"
-      >
-        <tspan fill="var(--color-brand)">x</tspan>
-        <tspan fill={GRIS}>pwd</tspan>
-      </text>
-
-      {/* El punto sobre la x: es lo que convierte la letra en una figurita
-          con cabeza, y es el detalle que hace reconocible al logo. La x
-          arranca en x=25 y mide unos 12, así que su centro cae en 31. */}
-      <circle cx="31" cy="58" r="3.4" fill="var(--color-brand)" />
-    </svg>
+/** El logotipo largo del manual: símbolo + ART FOUNDATION for people with disabilities. */
+export function LogoCompleto({ className, priority = false }: Props & { priority?: boolean }) {
+  return (
+    <Image
+      src="/marca/logo.svg"
+      alt="ART Foundation for People with Disabilities"
+      width={673}
+      height={189}
+      unoptimized
+      priority={priority}
+      className={className}
+    />
   );
 }
 

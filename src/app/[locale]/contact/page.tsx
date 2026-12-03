@@ -5,6 +5,8 @@ import { p } from "@/content/pages";
 import { CLASSES, CLASS_DAY, ORG } from "@/content/site";
 import { CLASS_ICONS, IconFacebook, IconInstagram } from "@/components/ArtIcons";
 import PageHero from "@/components/PageHero";
+import ContactForm from "@/components/ContactForm";
+import { contacto } from "@/content/contacto";
 
 export async function generateMetadata({
   params,
@@ -41,44 +43,56 @@ export default async function ContactPage({
   const { locale: raw } = await params;
   const locale = raw as Locale;
   const c = p(locale).contact;
+  const cf = contacto(locale);
 
   return (
     <>
       {/* El teléfono y el correo van EN la cabecera, no más abajo.
           Quien entra a "Contacto" viene a hacer una sola cosa; hacérsela
           bajar media pantalla es hacerla esperar por nada. */}
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="sky" imagen="naturaleza-03">
-        <div className="flex flex-wrap gap-4">
+      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="sky" foto="grupo-con-bolsas" locale={locale}>
+        {/* Las dos formas de hablar con la fundación, una al lado de la
+            otra: llamar, o escribir en el formulario de abajo. El correo
+            queda como texto, para quien prefiere su propio programa. */}
+        <div className="flex flex-wrap items-center gap-3">
           <a
             href={ORG.phoneHref}
-            className="btn tap inline-flex flex-col rounded-[--radius-card] bg-ink px-8 py-5 text-paper transition-transform hover:scale-[1.02]"
+            className="btn btn-fuerte tap inline-flex items-center rounded-full px-7 py-4 text-lg font-bold"
           >
-            <span className="rotulo text-paper/80">{c.callTitle}</span>
-            <span className="mt-1 font-display text-2xl sm:text-3xl">
-              {ORG.phone}
-            </span>
-            <span className="text-sm text-paper/80">
-              {c.extLabel} {ORG.phoneExt}
-            </span>
+            {c.callTitle} · {ORG.phone}
           </a>
-
           <a
-            href={`mailto:${ORG.email}`}
-            className="btn tap inline-flex flex-col rounded-[--radius-card] bg-paper px-8 py-5 text-ink transition-transform hover:scale-[1.02]"
+            href="#escribir"
+            className="btn btn-linea tap inline-flex items-center rounded-full px-7 py-4 text-lg font-bold"
           >
-            <span className="rotulo text-ink-soft">{c.writeTitle}</span>
-            <span className="mt-1 break-all font-display text-xl sm:text-2xl">
-              {ORG.email}
-            </span>
+            {c.formCta}
           </a>
         </div>
+        <p className="mt-5 text-ink-soft">
+          {c.extLabel} {ORG.phoneExt}
+          <span aria-hidden="true"> · </span>
+          {c.emailLabel}{" "}
+          <a href={`mailto:${ORG.email}`} className="link break-all">
+            {ORG.email}
+          </a>
+        </p>
       </PageHero>
+
+      {/* El formulario. Va antes que las direcciones: quien entra a
+          "Contacto" viene a decir algo, y el mapa lo busca después. */}
+      <section id="escribir" className="scroll-mt-24 bg-paper">
+        <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
+          <h2 className="text-4xl sm:text-5xl">{cf.title}</h2>
+          <p className="mb-8 mt-4 text-lg text-ink-soft">{cf.lead}</p>
+          <ContactForm locale={locale} />
+        </div>
+      </section>
 
       {/* Las dos direcciones, con la de las clases primero y marcada.
           Son distintas, y equivocarse un sábado a la mañana cuesta media
           hora de auto con un niño en el asiento de atrás. */}
-      <section className="paper-grain bg-paper">
-        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-24 sm:px-6 lg:grid-cols-2">
+      <section className="paper-grain bg-paper-warm">
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-20 sm:px-6 lg:grid-cols-2">
           <article className="card card-lift rounded-[--radius-card] bg-paper p-8">
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-brand-ink">
               {c.venueTitle} · {CLASS_DAY[locale]}
@@ -163,7 +177,7 @@ export default async function ContactPage({
         </div>
       </section>
 
-      <section className="paper-grain bg-paper-warm">
+      <section className="paper-grain bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <h2 className="text-3xl font-bold sm:text-4xl">{c.followTitle}</h2>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -171,7 +185,7 @@ export default async function ContactPage({
               href={ORG.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn tap inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
+              className="btn btn-linea tap inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-base font-bold transition-transform hover:scale-[1.03]"
             >
               <IconInstagram className="h-5 w-5" />
               Instagram
@@ -180,7 +194,7 @@ export default async function ContactPage({
               href={ORG.social.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn tap inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
+              className="btn btn-linea tap inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-base font-bold transition-transform hover:scale-[1.03]"
             >
               <IconFacebook className="h-5 w-5" />
               Facebook

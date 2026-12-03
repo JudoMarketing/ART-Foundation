@@ -66,7 +66,7 @@ export default async function RegisterApplyPage({
               <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.noClassesBody}</p>
               <Link
                 href={`${localePath(locale, "/classes")}#clases`}
-                className="btn tap mt-8 inline-flex items-center rounded-full bg-brand-solid px-8 py-4 text-lg font-bold text-paper transition-transform hover:scale-[1.03]"
+                className="btn btn-fuerte tap mt-8 inline-flex items-center rounded-full px-8 py-4 text-lg font-bold transition-transform hover:scale-[1.03]"
               >
                 {c.noClassesCta}
               </Link>

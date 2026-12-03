@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "a11y": "node scripts/a11y-check.mjs"
+    "a11y": "node scripts/a11y-check.mjs",
+    "auditar:enlaces": "node scripts/auditar-enlaces.mjs",
+    "auditar:formularios": "node scripts/auditar-formularios.mjs",
+    "auditar:accesibilidad": "node scripts/auditar-accesibilidad.mjs"
   },
   "dependencies": {
     "next": "^16.3.0",

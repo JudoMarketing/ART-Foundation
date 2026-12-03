@@ -40,7 +40,7 @@ export default async function RegisterPage({
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="brand" imagen="kandinsky-gi" />
+      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} tone="brand" foto="mesa-de-acuarelas" locale={locale} />
 
       {/* Las cuatro preguntas, a la vista antes de empezar.
           Un formulario que no dice cuánto falta es un formulario que la gente
@@ -56,7 +56,7 @@ export default async function RegisterPage({
               // Los cuatro pasos, cada uno de un color de la marca. Es un
               // círculo de 36px: color en superficie chica, que es donde el
               // color suma en vez de gritar.
-              const bola = ["bg-brand-solid", "bg-sky-deep", "bg-leaf-deep", "bg-sun-deep"][i];
+              const bola = ["bg-brand-solid", "bg-sky-deep", "bg-leaf-deep", "bg-gris"][i];
               return (
                 <li
                   key={step.title}
@@ -96,19 +96,19 @@ export default async function RegisterPage({
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href={localePath(locale, "/register/apply")}
-                className="btn tap inline-flex items-center rounded-full bg-brand-solid px-8 py-4 text-lg font-bold text-paper transition-transform hover:scale-[1.03]"
+                className="btn btn-fuerte tap inline-flex items-center rounded-full px-8 py-4 text-lg font-bold transition-transform hover:scale-[1.03]"
               >
                 {c.startCta}
               </Link>
               <Link
                 href={`${localePath(locale, "/classes")}#clases`}
-                className="btn tap inline-flex items-center rounded-full border-2 border-ink px-7 py-4 text-base font-bold text-ink transition-transform hover:scale-[1.03]"
+                className="btn btn-linea tap inline-flex items-center rounded-full px-7 py-4 text-base font-bold transition-transform hover:scale-[1.03]"
               >
                 {c.pickCta}
               </Link>
               <a
                 href={ORG.phoneHref}
-                className="btn tap inline-flex items-center rounded-full border-2 border-ink px-8 py-4 text-base font-bold text-ink transition-transform hover:scale-[1.03]"
+                className="btn btn-linea tap inline-flex items-center rounded-full px-8 py-4 text-base font-bold transition-transform hover:scale-[1.03]"
               >
                 {c.callCta} · {ORG.phone}
               </a>

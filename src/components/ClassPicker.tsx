@@ -95,20 +95,16 @@ export type PickerLabels = {
  * "colorido" de "gritón".
  */
 const SKINS = {
-  brand: { fill: "bg-brand-solid", onFill: "text-paper", ink: "text-brand-ink", soft: "bg-brand-soft", ring: "ring-brand" },
-  sky: { fill: "bg-sky", onFill: "text-ink", ink: "text-sky-ink", soft: "bg-sky-soft", ring: "ring-sky" },
-  leaf: { fill: "bg-leaf", onFill: "text-ink", ink: "text-leaf-ink", soft: "bg-leaf-soft", ring: "ring-leaf" },
+  brand: { boton: "btn-arte", marca: "bg-brand-solid text-paper", ink: "text-brand-ink", soft: "bg-brand-20", ring: "ring-brand-60" },
+  sky: { boton: "btn-teatro", marca: "bg-sky-deep text-paper", ink: "text-sky-ink", soft: "bg-sky-20", ring: "ring-sky-60" },
+  leaf: { boton: "btn-guitarra", marca: "bg-leaf-deep text-paper", ink: "text-leaf-ink", soft: "bg-leaf-20", ring: "ring-leaf-60" },
 } as const;
 
-/* Los tres botones llevan el color PLENO, no el oscurecido, y encima va tinta
-   y no blanco. Hubo un intento con `sky-deep` y `leaf-deep` en blanco: pasa
-   contraste igual, pero el verde oscurecido sale color oliva y el conjunto
-   pierde justo lo que se quería recuperar.
-
-   Los plenos con tinta encima andan holgados: cian 6.84:1, verde 9.52:1. El
-   magenta es el único que no puede llevar tinta (el amarillo del texto sobre
-   rosa fuerte no funciona), así que ese va en `brand-solid` con blanco, que
-   da 4.55:1. Tres botones de tres colores, los tres legibles. */
+/* Los colores de cada clase salen de los tintes del manual de marca.
+   El botón va en el 40% con la letra en gris hondo (arte 5.3:1, teatro 7.0:1,
+   guitarra 8.4:1), la pastilla del horario en el 20% con la letra del color
+   (4.8, 5.7 y 6.7:1), y el aro de la elegida en el 60%. La clienta pidió menos
+   contraste: el código de colores sigue entero, a media voz. */
 
 export default function ClassPicker({
   items,
@@ -181,7 +177,7 @@ export default function ClassPicker({
                 <span
                   aria-hidden="true"
                   className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold ${
-                    on ? `${s.fill} ${s.onFill}` : "bg-paper-warm text-ink-soft"
+                    on ? s.marca : "bg-paper-warm text-ink-soft"
                   }`}
                 >
                   {on ? "✓" : i + 1}
@@ -238,9 +234,7 @@ export default function ClassPicker({
                 onClick={() => toggle(k.id)}
                 aria-pressed={on}
                 className={`btn tap mt-7 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold transition-transform hover:scale-[1.03] ${
-                  on
-                    ? "border-2 border-ink bg-paper text-ink"
-                    : `${s.fill} ${s.onFill}`
+                  on ? "btn-linea" : s.boton
                 }`}
               >
                 {on ? (
@@ -306,7 +300,7 @@ export default function ClassPicker({
 
           <Link
             href={destino}
-            className="btn tap inline-flex items-center rounded-full bg-ink px-8 py-4 text-base font-bold text-paper transition-transform hover:scale-[1.03]"
+            className="btn btn-fuerte tap inline-flex items-center rounded-full px-8 py-4 text-base font-bold transition-transform hover:scale-[1.03]"
           >
             {labels.goRegister}
           </Link>
@@ -320,7 +314,7 @@ export default function ClassPicker({
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[--radius-card] bg-paper px-6 py-5">
           <Link
             href={financiacion.href}
-            className="btn tap inline-flex items-center rounded-full border-2 border-ink px-6 py-3 text-base font-bold text-ink transition-transform hover:scale-[1.03]"
+            className="btn btn-linea tap inline-flex items-center rounded-full px-6 py-3 text-base font-bold transition-transform hover:scale-[1.03]"
           >
             {financiacion.texto}
           </Link>
@@ -355,7 +349,7 @@ export default function ClassPicker({
               </p>
               <Link
                 href={destino}
-                className="btn tap inline-flex shrink-0 items-center rounded-full bg-ink px-6 py-3.5 text-base font-bold text-paper"
+                className="btn btn-fuerte tap inline-flex shrink-0 items-center rounded-full px-6 py-3.5 text-base font-bold"
               >
                 {labels.cta}
               </Link>

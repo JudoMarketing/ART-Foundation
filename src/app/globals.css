@@ -41,68 +41,97 @@
    ========================================================================== */
 
 @theme {
-  /* — Marca ————————————————————————————————————————————————— */
-  --color-brand: #eb008b;        /* relleno, bordes, iconos. NO texto pequeño */
-  --color-brand-solid: #e30086;  /* superficie con texto blanco   → 4.55:1 ✓ */
-  --color-brand-ink: #b3006b;    /* texto, enlaces, botón sólido  → 6.71:1 ✓ */
-  --color-brand-deep: #85004e;   /* hover del botón sólido        → 9.97:1 ✓ */
-  --color-brand-soft: #fce2f2;   /* fondo de sección, muy claro              */
+  /* ════════════════════════════════════════════════════════════════════════
+     LA PALETA SALE DEL MANUAL DE MARCA (SRP, octubre 2023), página 9.
+     Cuatro colores, y de cada uno sus tintes al 60, 40 y 20%. No hay un
+     quinto: el naranja que anduvo por acá no es de la fundación y se fue.
 
-  /* — Acentos (del sitio actual) ——————————————————————————————————————————
-     Los colores van a SATURACIÓN COMPLETA. La versión pastel no era más
-     accesible, era más tímida: un celeste lavado con texto gris encima
-     contrasta peor que el celeste pleno con texto negro.
+       Magenta  #e6007e      Verde  #afca0b
+       Cian     #009fe3      Gris   #575756
 
-     Cada color tiene tres formas y cada una tiene un trabajo:
-       ·        el color pleno  → superficie grande. Encima va TINTA, no
-                                  blanco (cian 6.84:1, verde 9.52:1,
-                                  naranja 8.45:1, todos holgados).
-       · -deep  el oscurecido   → superficie que lleva texto BLANCO (≥4.5:1)
-       · -ink   el legible      → texto de ese color sobre fondo claro
-       · -soft  el tinte        → solo fondos muy sutiles */
-  --color-sky: #00adeb;
-  --color-sky-deep: #007eab;     /* blanco encima → 4.59:1 ✓ */
-  --color-sky-ink: #00607f;      /* legible sobre blanco → 7.05:1 ✓ */
-  --color-sky-soft: #dff5fd;
-  --color-leaf: #a5cd39;
-  --color-leaf-deep: #647e20;    /* blanco encima → 4.62:1 ✓ */
-  --color-leaf-ink: #4a5f14;     /* legible sobre blanco → 7.15:1 ✓ */
-  --color-leaf-soft: #ecf4d4;
-  --color-sun: #f0a44a;
-  --color-sun-deep: #ac640e;     /* blanco encima → 4.58:1 ✓ */
-  --color-sun-ink: #7a4a10;      /* legible sobre blanco → 7.46:1 ✓ */
-  --color-sun-soft: #fdf6ed;
+     ── Por qué ahora se ve "más pastel" ───────────────────────────────────
+     La clienta dijo que el sitio tenía los colores muy contrastados. Medido,
+     tenía razón en tres cosas concretas:
+
+     1. El texto era casi negro (#161922, 17.5:1). El manual dice gris
+        #575756 y un gris un poco más hondo para títulos. Sigue pasando AA
+        con margen (7.2:1 y 10.8:1) y deja de golpear contra el rosa.
+     2. La mitad de los botones eran negros. Ahora hay UN botón fuerte por
+        pantalla, en magenta, y el resto son pastel o de línea.
+     3. Los colores plenos estaban en botones, barras e iconos a la vez.
+        Ahora lo que más se ve son los tintes del manual (40 y 20%), y el
+        color pleno queda para lo que hay que encontrar de un vistazo.
+
+     Cada color tiene estas formas, y cada una tiene un trabajo:
+       ·         pleno   → iconos, barras finas, el dibujo. NO texto chico.
+       · -solid  → superficie con texto BLANCO encima (≥ 4.5:1)
+       · -ink    → texto de ese color sobre fondo claro (≥ 6.5:1)
+       · -deep   → hover y texto sobre tintes del mismo color
+       · -60/-40/-20 → los tintes del manual, tal cual
+       · -soft   → fondo de sección (12%, más aire que el 20)
+     ════════════════════════════════════════════════════════════════════ */
+
+  /* — Magenta ARTxpwd ————————————————————————————————————————— */
+  --color-brand: #e6007e;
+  --color-brand-solid: #dd0079;  /* blanco encima → 4.83:1 ✓ (el pleno da 4.50 raspando) */
+  --color-brand-ink: #b30062;    /* sobre blanco   → 6.80:1 ✓ */
+  --color-brand-deep: #8a004b;   /* sobre magenta 40% → 5.1:1 ✓ */
+  --color-brand-60: #f066b2;
+  --color-brand-40: #f599cb;
+  --color-brand-20: #facce5;
+  --color-brand-soft: #fce0f0;
+
+  /* — Cian ARTxpwd ——————————————————————————————————————————— */
+  --color-sky: #009fe3;
+  --color-sky-deep: #0077ab;     /* blanco encima → 4.98:1 ✓ */
+  --color-sky-ink: #005f88;      /* sobre blanco   → 7.03:1 ✓ */
+  --color-sky-60: #66c5ee;
+  --color-sky-40: #99d9f4;
+  --color-sky-20: #ccecf9;
+  --color-sky-soft: #e0f3fc;
+
+  /* — Verde ARTxpwd —————————————————————————————————————————— */
+  --color-leaf: #afca0b;
+  --color-leaf-deep: #5f6f06;    /* blanco encima → 5.58:1 ✓ */
+  --color-leaf-ink: #4c5905;     /* sobre blanco   → 7.67:1 ✓ */
+  --color-leaf-60: #cfdf6d;
+  --color-leaf-40: #dfea9d;
+  --color-leaf-20: #eff4ce;
+  --color-leaf-soft: #f5f9e2;
+
+  /* — Gris ARTxpwd: el color de la LETRA ————————————————————————
+     El manual no usa negro en ningún lado: el marco del logo, el nombre y
+     el texto son este gris. `ink` es el mismo gris un paso más hondo, para
+     títulos y para texto sobre tintes de color. */
+  --color-gris: #575756;
+  --color-gris-60: #9a9a9a;
+  --color-gris-40: #bcbcbb;
+  --color-gris-20: #dddddd;
+  --color-ink: #3d3d3c;          /* títulos        → 10.8:1 sobre blanco */
+  --color-ink-soft: #575756;     /* cuerpo         →  7.2:1 sobre blanco */
+  --color-line: #e6e5e3;         /* filete de 1px, decorativo */
+  --color-paper: #ffffff;
+  --color-paper-warm: #f7f6f4;
 
   /* — El antes y el después de un precio ————————————————————————
-     Dos colores que solo existen para esto: el precio viejo y el nuevo.
-     No salen de la paleta de la marca a propósito, un descuento tiene que
-     leerse como un descuento en cualquier sitio del mundo, y para eso el
-     rojo y el verde son idioma universal.
+     Los dos únicos colores que no salen del manual, y a propósito: un
+     descuento tiene que leerse como descuento en cualquier sitio, y para
+     eso rojo y verde son idioma universal. Nunca van solos: el viejo lleva
+     su tachado y su "Antes:", el nuevo su "Ahora:". */
+  --color-was: #c2313b;          /* → 5.5:1 sobre blanco */
+  --color-now: #2f7d3f;          /* → 5.1:1 sobre blanco */
 
-     Los dos pasan AA para texto normal, así que sirven aunque el número sea
-     chico. Y nunca van solos: el viejo lleva su tachado y su "Antes:", el
-     nuevo su "Ahora:". Quien no distingue rojo de verde, uno de cada doce
-     hombres, tiene que entenderlo igual. */
-  --color-was: #c81e2b;          /* precio anterior   →  5.71:1 sobre blanco */
-  --color-now: #1f7a34;          /* precio con rebaja →  5.40:1              */
+  /* — Aviso: solo para el portal del administrador ————————————————
+     "Vence pronto", "en cola". Es un color de estado y no de marca: en el
+     sitio público no aparece en ningún lado. */
+  --color-sun: #d99a2b;
+  --color-sun-deep: #9a5f0c;
+  --color-sun-ink: #74470b;
+  --color-sun-soft: #fbf3e2;
 
-  /* — Neutros ———————————————————————————————————————————————
-     Estos tres son ahora las ÚNICAS superficies grandes del sitio. Toda
-     sección es papel, papel cálido o tinta. Nada más. El ritmo de la página
-     sale de alternarlos y del aire entre ellos, no de cambiar de color. */
-  --color-ink: #161922;          /* texto principal   → 17.55:1 sobre blanco */
-  --color-ink-soft: #4b5163;     /* texto secundario  →  7.91:1              */
-  --color-line: #e4e1da;         /* filete de 1px: decorativo, cálido        */
-  --color-paper: #ffffff;
-  --color-paper-warm: #f6f3ed;
-
-  /* — Ritmo —————————————————————————————————————————————————
-     Las esquinas bajaron de 20px a 6px. Veinte píxeles de redondeo es la
-     forma de una app de juegos; seis es la de un documento. La píldora se
-     queda solo para las cosas chicas y sueltas que de verdad son píldoras:
-     las etiquetas de estado y los interruptores de idioma. */
-  --radius-card: 0.5rem;
-  --radius-sm: 0.375rem;
+  /* — Ritmo ————————————————————————————————————————————————— */
+  --radius-card: 0.75rem;
+  --radius-sm: 0.5rem;
   --radius-pill: 999px;
 }
 
@@ -725,5 +754,118 @@ svg.icono-sobrio [stroke]:not([stroke="none"]) {
   }
   svg.icono-sobrio [stroke]:not([stroke="none"]) {
     stroke: CanvasText;
+  }
+}
+
+
+/* ============================================================================
+   Los botones: tres, y cada uno dice cuánto importa
+   ----------------------------------------------------------------------------
+   Antes cada botón traía su color escrito a mano y la mitad eran negros. Con
+   treinta y cinco botones así, ninguno se distinguía: todos gritaban igual, y
+   quien entra no sabe cuál es el que tiene que tocar. Eso es lo contrario de
+   intuitivo.
+
+   Ahora son tres clases y la regla cabe en una línea:
+
+     .btn-fuerte   UNO por pantalla. Lo que la fundación quiere que hagas.
+     .btn-suave    Lo segundo. Pastel, del mismo color, sin competir.
+     .btn-linea    Todo lo demás: llamar, escribir, ir a Instagram.
+
+   Van sin capa para ganarle a las utilidades sueltas que quedaron en las
+   plantillas (ver el bloque de "Correcciones de forma").
+   ========================================================================== */
+.btn-fuerte {
+  background: var(--color-brand-solid);
+  color: var(--color-paper);
+  box-shadow: 0 6px 16px -8px color-mix(in oklab, var(--color-brand) 70%, transparent);
+}
+.btn-fuerte:hover { background: var(--color-brand-ink); }
+
+.btn-suave {
+  background: var(--color-brand-20);
+  color: var(--color-brand-deep);   /* 6.6:1 sobre magenta 20% */
+}
+.btn-suave:hover { background: var(--color-brand-40); }
+
+.btn-linea {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1.5px var(--color-gris-40);
+}
+.btn-linea:hover { box-shadow: inset 0 0 0 1.5px var(--color-gris); }
+
+/* Los tres de las clases. El color sigue diciendo qué clase es (arte magenta,
+   teatro cian, guitarra verde), pero en el tinte del 40% del manual y con la
+   letra en gris hondo: el mismo código de colores, a media voz. */
+.btn-arte     { background: var(--color-brand-40); color: var(--color-ink); }
+.btn-teatro   { background: var(--color-sky-40);   color: var(--color-ink); }
+.btn-guitarra { background: var(--color-leaf-40);  color: var(--color-ink); }
+/* Al pasar por encima se oscurecen apenas. No saltan al tinte del 60%: sobre
+   el magenta 60 la letra gris cae a 3.7:1, por debajo del mínimo. */
+.btn-arte:hover, .btn-teatro:hover, .btn-guitarra:hover { filter: brightness(0.95) saturate(1.12); }
+
+@media (forced-colors: active) {
+  .btn-fuerte, .btn-suave, .btn-linea, .btn-arte, .btn-teatro, .btn-guitarra {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* ============================================================================
+   Las tramas del manual de marca
+   ----------------------------------------------------------------------------
+   Son los cuatro fondos de línea de las páginas 10 a 13 del manual: artes
+   escénicas, dibujo y pintura, música, y el mixto corporativo. Salieron del
+   PDF, no están redibujados.
+
+   Van como máscara y no como imagen: el archivo solo trae la forma, y el
+   color lo pone `currentColor`. Así la misma trama sirve en blanco sobre
+   rosa, como en el pie del sitio que la fundación ya tiene, o en el tinte
+   del color sobre blanco, como en el manual.
+
+   Una sola copia que cubre la sección, sin repetir: el dibujo no es de
+   mosaico y al repetirlo se le ve la costura.
+
+   Regla de contraste: la trama va SIEMPRE más clara que el fondo donde hay
+   texto oscuro encima. Aclara el fondo, así que el texto contrasta igual o
+   más, nunca menos.
+   ========================================================================== */
+.trama {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: currentColor;
+  -webkit-mask-image: var(--trama);
+  mask-image: var(--trama);
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.trama-teatro  { --trama: url("/marca/trama-teatro.webp"); }
+.trama-pintura { --trama: url("/marca/trama-pintura.webp"); }
+.trama-musica  { --trama: url("/marca/trama-musica.webp"); }
+.trama-mixto   { --trama: url("/marca/trama-mixto.webp"); }
+
+/* En alto contraste de Windows el adorno se va: ahí manda la legibilidad. */
+@media (forced-colors: active) {
+  .trama { display: none; }
+}
+
+/* ============================================================================
+   El teléfono (reglas de la casa, del CEREBRO de Judo)
+   ----------------------------------------------------------------------------
+   Un campo con letra de menos de 16px hace que el iPhone agrande la pantalla
+   al tocarlo, y ese zoom se queda al pasar de página: la página nueva parece
+   que arranca abajo. Con 16px no pasa.
+   ========================================================================== */
+html { text-size-adjust: 100%; }
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }

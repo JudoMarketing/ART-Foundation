@@ -1,39 +1,75 @@
 # Marca y accesibilidad
 
-La paleta y la tipografía salen del sitio actual. Lo que cambió, cambió
-porque no pasaba contraste, no por gusto.
+La paleta sale del manual de marca de la fundación. Lo que se ajustó, se
+ajustó porque no pasaba contraste, no por gusto.
 
-## La paleta, medida
+## La paleta: la del manual de marca
 
-El magenta `#eb008b` es el color de la fundación y se conserva. Pero medido
-contra WCAG 2.2:
+Desde diciembre de 2026 la paleta sale del **manual de marca** de la
+fundación (SRP, octubre de 2023), no del sitio viejo. El manual define cuatro
+colores y sus tintes al 60, 40 y 20 %:
 
-| Color | Sobre blanco | ¿Sirve para texto? (pide 4.5:1) |
+| Color | Pleno | 60 % | 40 % | 20 % |
+|---|---|---|---|---|
+| Magenta | `#e6007e` | `#f066b2` | `#f599cb` | `#facce5` |
+| Cian | `#009fe3` | `#66c5ee` | `#99d9f4` | `#ccecf9` |
+| Verde | `#afca0b` | `#cfdf6d` | `#dfea9d` | `#eff4ce` |
+| Gris | `#575756` | `#9a9a9a` | `#bcbcbb` | `#dddddd` |
+
+El cliente pidió que el sitio fuera **más pastel y menos contrastado**. La
+respuesta está en el propio manual: los fondos son los tintes, y el texto es
+el gris de la marca, no negro.
+
+**La regla, en una frase:** los tintes son para rellenar, los `-ink` son para
+leer, y el color pleno queda para el logo y los iconos.
+
+Todos los tokens viven en `src/app/globals.css`, en el bloque `@theme`.
+
+### Contraste, medido
+
+Pastel no puede querer decir ilegible. Cada pareja que se usa para texto está
+medida contra WCAG 2.2 AA (pide 4.5:1):
+
+| Pareja | Contraste |
+|---|---|
+| Texto `ink` `#3d3d3c` sobre blanco | 10.87:1 |
+| Texto secundario `ink-soft` `#575756` sobre blanco | 7.23:1 |
+| `ink-soft` sobre rosa claro `brand-soft` | 5.88:1 |
+| `ink-soft` sobre celeste claro `sky-soft` | 6.34:1 |
+| `ink-soft` sobre verde claro `leaf-soft` | 6.73:1 |
+| Enlace `brand-ink` `#b30062` sobre blanco | 6.79:1 |
+| Enlace `brand-ink` sobre `brand-soft` | 5.52:1 |
+| `sky-ink` `#005f88` sobre `sky-soft` | 6.15:1 |
+| `leaf-ink` `#4c5905` sobre `leaf-soft` | 7.13:1 |
+| Blanco sobre `brand-solid` `#dd0079` (botón principal) | 4.83:1 |
+| `brand-deep` sobre `brand-20` (botón suave) | 6.80:1 |
+| `ink` sobre `brand-40` / `sky-40` / `leaf-40` (botones de clase) | 5.33 / 7.04 / 8.49:1 |
+
+El magenta pleno del manual (`#e6007e`) con letra blanca da 4.4:1, que no
+pasa. Por eso el botón principal usa `#dd0079`, que a la vista es el mismo y
+pasa.
+
+### Los botones: tres niveles
+
+| Clase | Qué es | Dónde |
 |---|---|---|
-| `#eb008b` magenta de marca | **4.28:1** | ❌ no |
-| `#00adeb` celeste | 2.57:1 | ❌ no |
-| `#a5cd39` verde | 1.84:1 | ❌ no |
-| `#f0a44a` naranja | 2.08:1 | ❌ no |
+| `btn-fuerte` | Magenta con letra blanca | **La** acción de la pantalla. Una sola. |
+| `btn-suave` | Rosa al 20 % con letra magenta oscura | La segunda acción. |
+| `btn-linea` | Blanco con borde gris | Todo lo demás: llamar, redes, volver. |
+| `btn-arte` / `btn-teatro` / `btn-guitarra` | Tinte al 40 % del color de cada clase | Solo en el selector de clases. |
 
-Ninguno de los cuatro sirve para texto. Y tres de ellos ni siquiera llegan a
-3:1, que es el mínimo para un borde o un icono que signifique algo.
+### El logo y las tramas
 
-La solución no fue cambiar la marca: fue **oscurecer cada color manteniendo
-su tono**, y separar los usos.
+`public/marca/logo.svg` y `simbolo.svg` son el logo real, en vector, sacado
+del PDF del manual. Las cuatro tramas de línea (`trama-teatro`, `-pintura`,
+`-musica`, `-mixto`) también salen del manual y van en blanco sobre los
+tintes, en las cabeceras y en el pie, igual que en el sitio anterior.
 
-| Uso | Token | Valor | Contraste |
-|---|---|---|---|
-| Relleno de marca, iconos, bordes | `brand` | `#eb008b` | 4.28:1 ✓ (pide 3) |
-| Texto, enlaces, botón sólido | `brand-ink` | `#b3006b` | 6.71:1 ✓ |
-| Hover del botón | `brand-deep` | `#85004e` | 9.97:1 ✓ |
-| Celeste legible | `sky-ink` | `#00607f` | 7.05:1 ✓ |
-| Verde legible | `leaf-ink` | `#4a5f14` | 7.15:1 ✓ |
-| Naranja legible | `sun-ink` | `#7a4a10` | 7.46:1 ✓ |
-| Texto principal | `ink` | `#161922` | 17.55:1 ✓ |
-| Texto secundario | `ink-soft` | `#4b5163` | 7.91:1 ✓ |
+El icono de la pestaña (`public/favicon.ico`, `apple-touch-icon.png`) es el
+símbolo.
 
-**La regla, en una frase:** los colores vivos son para rellenar, los `-ink`
-son para leer.
+> Lo que sigue hasta "Tipografía" es la historia de cómo se llegó acá. Los
+> valores de color que menciona son los de borradores anteriores.
 
 ## El color es acento, nunca superficie
 
@@ -169,16 +205,17 @@ Están en `src/app/globals.css` y aplican a todo el sitio.
 
 ## Cómo se comprueba
 
-```bash
-npm run build && npm start          # en una terminal
-node scripts/a11y-check.mjs         # en otra
-```
+Con el sitio compilado y corriendo (`npm run build && npm start`):
 
-Corre axe-core contra WCAG 2.0/2.1/2.2 nivel AA y hace un recorrido con
-teclado comprobando que cada parada tenga foco visible.
+| Comando | Qué revisa |
+|---|---|
+| `npm run a11y` | axe y recorrido con teclado (el guion original) |
+| `npm run auditar:enlaces` | Cada enlace y cada ancla de cada página, en los dos idiomas. Avisa de textos de borrador, páginas sin `og:image` y páginas sin un solo H1. |
+| `npm run auditar:formularios` | Llena y envía los cuatro formularios de punta a punta en un teléfono simulado, más el menú, el cambio de idioma y el selector de clases. No manda correos: intercepta el envío. |
+| `npm run auditar:accesibilidad` | axe en 40 páginas a 1280 y 390 px, y desborde horizontal a 360 px. |
 
-**Última corrida:** portada en inglés y en español → **0 violaciones**, 22
-reglas pasadas, 14/14 paradas de teclado con foco visible.
+Los tres leen `BASE` (por defecto `http://127.0.0.1:3000`) y `CHROMIUM_PATH`
+si el Chromium de Playwright no está instalado.
 
-Y lo de siempre: esto encuentra como un tercio de los problemas reales. El
-resto aparece cuando una persona usa el sitio. Eso es la fase 8.
+Última pasada (3 de diciembre de 2026): 0 enlaces rotos, 38 de 38 pasos de
+formularios, 0 violaciones de axe.

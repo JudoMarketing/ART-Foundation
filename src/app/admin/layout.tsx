@@ -24,6 +24,7 @@ const sans = Inter({
  * entren, y el `noindex` es lo que vale si alguien entró igual.
  */
 export const metadata: Metadata = {
+  icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
   robots: { index: false, follow: false, nocache: true },
 };
 

@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { localePath, type Locale } from "@/lib/i18n";
 import { t } from "@/content/copy";
 import LanguageBar from "./LanguageBar";
-import SiteLogo from "./SiteLogo";
+import { ORG } from "@/content/site";
+import { LogoCompleto } from "./SiteLogo";
 
 /**
  * Encabezado del sitio.
@@ -51,55 +52,52 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
-        {/* El logo y, al lado, el nombre en dos líneas, como lo usa el sitio
-            actual. El nombre no es adorno: "ARTxpwd" solo no le dice nada a
-            quien entra por primera vez. */}
+        {/* El logotipo largo del manual de marca, el archivo real.
+            Antes eran un cuadrado redibujado y el nombre escrito al lado con
+            la tipografía del sitio: se parecía al logo y no lo era. */}
         <Link
           href={localePath(locale, "/")}
-          className="tap mr-auto flex items-center gap-3 text-ink"
+          className="tap mr-auto flex items-center py-1"
+          aria-label={c.nav.home}
         >
-          <SiteLogo className="h-11 w-11 shrink-0" />
-          {/* El logotipo largo: la marca cuadrada y, al lado, el nombre con
-              ART en los tres colores, como en el original. Van con las
-              tintas oscuras y no con los colores plenos: el magenta pleno da
-              4.28:1 y a 14 píxeles eso no se lee. */}
-          <span className="hidden leading-tight sm:block">
-            <span className="block text-sm font-bold uppercase tracking-wide">
-              <span className="text-brand-ink">A</span>
-              <span className="text-leaf-ink">R</span>
-              <span className="text-sky-ink">T</span>{" "}
-              <span className="text-ink">FOUNDATION</span>
-            </span>
-            <span className="block text-xs text-ink-soft">
-              {locale === "es"
-                ? "para personas con discapacidad"
-                : "for people with disabilities"}
-            </span>
-          </span>
+          <LogoCompleto priority className="h-10 w-auto sm:h-12" />
         </Link>
 
         <nav
           aria-label={c.nav.menu}
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center lg:flex"
         >
           {links.map((l) => (
             <Link
               key={l.href}
               href={localePath(locale, l.href)}
-              className="tap inline-flex items-center rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-brand-soft hover:text-brand-ink"
+              className="tap inline-flex items-center rounded-full px-2.5 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-brand-soft hover:text-brand-deep xl:px-3"
             >
               {l.label}
             </Link>
           ))}
         </nav>
 
+        {/* El teléfono a la vista (regla de la casa): quien quiere llamar no
+            tiene que ir a buscar la página de contacto. Sale desde pantallas
+            anchas; en las angostas vive dentro del menú. */}
+        <a
+          href={ORG.phoneHref}
+          className="tap hidden items-center whitespace-nowrap text-[0.95rem] font-semibold text-ink-soft hover:text-brand-deep xl:inline-flex"
+        >
+          {ORG.phone}
+        </a>
+
         <div className="hidden lg:block">
           <LanguageBar locale={locale} />
         </div>
 
+        {/* UN solo botón protagonista en la cabecera, y se ve también en el
+            teléfono: antes se escondía justo ahí, que es por donde entra casi
+            todo el mundo. */}
         <Link
           href={localePath(locale, "/donate")}
-          className="btn tap hidden items-center rounded-full bg-brand-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-brand-deep sm:inline-flex"
+          className="btn btn-fuerte tap inline-flex items-center rounded-full px-4 py-2.5 text-sm font-semibold sm:px-5"
         >
           {c.nav.donate}
         </Link>
@@ -110,7 +108,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="menu-movil"
-          className="tap inline-flex items-center justify-center rounded-full border border-line px-3 lg:hidden"
+          className="tap inline-flex items-center justify-center rounded-full border border-line px-3 text-ink lg:hidden"
         >
           <span className="sr-only">{open ? c.nav.close : c.nav.menu}</span>
           <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -144,13 +142,12 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
           </ul>
           <div className="mt-5 flex items-center justify-between gap-3">
             <LanguageBar locale={locale} />
-            <Link
-              href={localePath(locale, "/donate")}
-              onClick={() => setOpen(false)}
-              className="btn tap inline-flex items-center rounded-full bg-brand-ink px-5 py-2.5 text-sm font-semibold text-paper"
+            <a
+              href={ORG.phoneHref}
+              className="btn btn-linea tap inline-flex items-center rounded-full px-5 py-2.5 text-sm font-semibold"
             >
-              {c.nav.donate}
-            </Link>
+              {ORG.phone}
+            </a>
           </div>
         </div>
       )}

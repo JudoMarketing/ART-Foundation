@@ -30,9 +30,12 @@ const DICTS = {
     hero: {
       eyebrow: "Miami, Florida · Since 2008",
       title: "Art without limits.",
+      titleBefore: "Art without",
+      titleHighlight: "limits.",
+      trust: "Candid Gold Transparency 2025. Registered 501(c)(3) nonprofit.",
       lead:
         "We run art, theatre and guitar classes where ability is the starting point, not the entry requirement. Everyone is welcome, and the support adjusts to each student.",
-      primary: "Register for classes",
+      primary: "Choose your classes",
       secondary: "Donate",
       playVideo: "Play",
       pauseVideo: "Pause",
@@ -67,15 +70,15 @@ const DICTS = {
         "They run back to back, so a family can stay for one, two or all three without a second trip. Add a second class and it is half price.",
       support:
         "We have volunteers and students who provide one-on-one attention when a student needs it.",
-      cta: "Register",
-      add: "Add",
-      added: "Added",
+      cta: "Choose this class",
+      add: "Add this class",
+      added: "Chosen",
       removeHint: "Press again to remove it.",
       regular: "Regular price",
       now: "Now",
       halfOff: "Half price when you add it",
       bundleTitle: "Your Saturday",
-      bundleEmpty: "Nothing picked yet.",
+      bundleEmpty: "Choose a class above to start.",
       bundleHint: "Pick one class. The next one is half price.",
       total: "Total",
       save: "You save {amount} a month.",
@@ -91,7 +94,7 @@ const DICTS = {
     donate: {
       title: "Every dollar has a destination",
       lead: "These are the three, and there is no fourth:",
-      flowLabel: "Your dollar, on its way",
+      flowLabel: "Where your dollar travels",
       uses: [
         {
           title: "Materials",
@@ -140,7 +143,6 @@ const DICTS = {
       title: "From the foundation",
       lead: "What we are working on, written by the people doing it.",
       cta: "Read the blog",
-      empty: "The first posts are on their way.",
     },
 
     footer: {
@@ -173,9 +175,12 @@ const DICTS = {
     hero: {
       eyebrow: "Miami, Florida · Desde 2008",
       title: "Arte sin límites.",
+      titleBefore: "Arte sin",
+      titleHighlight: "límites.",
+      trust: "Sello Gold Transparency 2025 de Candid. Organización 501(c)(3) registrada.",
       lead:
         "Damos clases de arte, teatro y guitarra donde la capacidad es el punto de partida, no el requisito de entrada. Todos son bienvenidos y el apoyo se ajusta a cada estudiante.",
-      primary: "Inscribirse a las clases",
+      primary: "Elegir tus clases",
       secondary: "Donar",
       playVideo: "Reproducir",
       pauseVideo: "Pausar",
@@ -210,15 +215,15 @@ const DICTS = {
         "Van una detrás de otra, así que una familia puede quedarse para una, dos o las tres sin hacer otro viaje. Si sumas una segunda clase, va a mitad de precio.",
       support:
         "Tenemos voluntarios y estudiantes que dan atención uno a uno cuando el estudiante la necesita.",
-      cta: "Inscribirse",
-      add: "Agregar",
-      added: "Agregada",
+      cta: "Elegir esta clase",
+      add: "Sumar esta clase",
+      added: "Elegida",
       removeHint: "Toca otra vez para quitarla.",
       regular: "Precio normal",
       now: "Ahora",
       halfOff: "Mitad de precio al agregarla",
       bundleTitle: "Tu sábado",
-      bundleEmpty: "Todavía no elegiste nada.",
+      bundleEmpty: "Elige una clase arriba para empezar.",
       bundleHint: "Elige una clase. La siguiente va a mitad de precio.",
       total: "Total",
       save: "Ahorras {amount} al mes.",
@@ -234,7 +239,7 @@ const DICTS = {
     donate: {
       title: "Cada dólar tiene un destino",
       lead: "Son estos tres, y no hay un cuarto:",
-      flowLabel: "Tu dólar, en camino",
+      flowLabel: "El recorrido de tu dólar",
       uses: [
         {
           title: "Materiales",
@@ -283,7 +288,6 @@ const DICTS = {
       title: "Desde la fundación",
       lead: "En qué estamos trabajando, contado por quienes lo hacen.",
       cta: "Leer el blog",
-      empty: "Las primeras publicaciones vienen en camino.",
     },
 
     footer: {

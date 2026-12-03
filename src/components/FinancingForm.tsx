@@ -140,7 +140,7 @@ export default function FinancingForm({ locale }: { locale: Locale }) {
 
   if (listo) {
     return (
-      <div tabIndex={-1} className="card rounded-[--radius-card] border-2 border-sun bg-paper p-10">
+      <div tabIndex={-1} className="card rounded-[--radius-card] bg-paper p-10">
         <span aria-hidden="true" className="block">
           <IconCoinHand className="h-11 w-11" />
         </span>

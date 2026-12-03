@@ -11,6 +11,10 @@ export async function generateMetadata({
   const { locale } = await params;
   return {
     title: locale === "es" ? "Términos y condiciones" : "Terms and conditions",
+    description:
+      locale === "es"
+        ? "Las condiciones de las clases, las donaciones, la tienda y el voluntariado de ART Foundation."
+        : "The terms for ART Foundation classes, donations, the store and volunteering.",
     alternates: alternatesFor(locale as Locale, "/terms"),
   };
 }
