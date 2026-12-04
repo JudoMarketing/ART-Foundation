@@ -5,9 +5,8 @@ import { localePath, type Locale } from "@/lib/i18n";
 import { alternatesFor } from "@/lib/seo";
 import { t } from "@/content/copy";
 import { fin } from "@/content/forms";
-import { CLASSES, CLASS_DAY, FIRST_CLASS_CENTS, ORG, formatPrice } from "@/content/site";
-import { GALERIA, OBRA, OBRA_TIENDA } from "@/content/obra";
-import Banda from "@/components/Banda";
+import { CLASSES, CLASS_DAY, ORG } from "@/content/site";
+import { OBRA, OBRA_TIENDA } from "@/content/obra";
 import {
   CLASS_ICONS,
   IconBlog,
@@ -186,26 +185,21 @@ export default async function HomePage({
               justo lo que la clienta pidió sacar. La foto dice lo mismo (acá
               se hace arte, y hay gente) con la luz del sitio. El componente
               del video sigue en el repo por si llega uno filmado de día. */}
-          <div>
-            {/* En teléfono la foto va vertical. Apaisada, el recorte se
-                quedaba con la mesa y los materiales y dejaba afuera a los
-                niños, que son el motivo de la foto. */}
-            <div className="marco respaldo">
-              <span aria-hidden="true" className="respaldo-fondo" />
-              <Foto
-                slug="clase-taller-lleno"
-                locale={locale}
-                aspect="aspect-4/5"
-                className="card rounded-[--radius-card]"
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                posicion="object-top"
-                priority
-              />
-            </div>
+          <div className="relative">
+            <Foto
+              slug="clase-taller-lleno"
+              locale={locale}
+              // En teléfono va vertical. Apaisada, el recorte se quedaba con
+              // la mesa y los materiales y dejaba afuera a los niños.
+              aspect="aspect-4/5 sm:aspect-4/3 lg:aspect-4/5"
+              className="card rounded-[--radius-card]"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              posicion="object-top"
+              priority
+            />
             {/* El ancla de confianza, pegada a la portada (regla de la casa):
-                un dato real y comprobable, no un adjetivo. Va debajo de la
-                foto y no encima: encima tapaba justo las caras. */}
-            <p className="card relative z-10 -mt-6 ml-auto mr-3 flex max-w-xs items-center gap-3 rounded-[--radius-card] bg-paper px-4 py-3 sm:mr-6">
+                un dato real y comprobable, no un adjetivo. */}
+            <p className="card absolute -bottom-5 left-4 right-4 flex items-center gap-3 rounded-[--radius-card] bg-paper px-4 py-3 sm:left-auto sm:right-6 sm:max-w-xs">
               <CandidSeal className="h-14 w-auto shrink-0" />
               <span className="text-sm font-semibold leading-snug text-ink">
                 {c.hero.trust}
@@ -213,26 +207,6 @@ export default async function HomePage({
             </p>
           </div>
         </div>
-      </section>
-
-      {/* La cinta de datos. Cuatro hechos que una familia busca antes de
-          seguir leyendo (desde cuándo, cuántas clases, cuánto cuesta, y el
-          apoyo), dichos en una línea cada uno. En teléfono van de a dos. */}
-      <section aria-label={locale === "es" ? "En resumen" : "At a glance"}>
-        <dl className="cinta grid-cols-2 lg:grid-cols-4">
-          {c.facts.map((f, i) => (
-            <div key={f.label} className="flex flex-col-reverse justify-end px-5 py-7 text-center sm:py-9">
-              <dt className="mt-2 text-sm text-ink-soft sm:text-base">{f.label}</dt>
-              <dd
-                className={`font-display text-4xl sm:text-5xl ${
-                  ["text-brand-ink", "text-sky-ink", "text-leaf-ink", "text-brand-ink"][i]
-                }`}
-              >
-                {f.n.replace("{price}", formatPrice(FIRST_CLASS_CENTS, locale))}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       {/* ══ Para quién es ════════════════════════════════════════════════
@@ -245,7 +219,7 @@ export default async function HomePage({
           sentido de toda la sección, lo único que cambia es la ayuda. */}
       <section className="paper-grain bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="titulo max-w-3xl text-4xl font-bold sm:text-5xl">
+          <h2 className="max-w-3xl text-4xl font-bold sm:text-5xl">
             {c.audience.title}
           </h2>
           <p className="mt-5 max-w-2xl text-lg text-ink-soft">
@@ -263,13 +237,11 @@ export default async function HomePage({
             {c.audience.points.map((p, i) => {
               const Figure = audienceIcons[i];
               const fotos = ["clase-apoyo-mesa", "nina-dibujando", "apoyo-en-mandalas"];
-              const filo = ["var(--color-brand-40)", "var(--color-sky-40)", "var(--color-leaf-40)"][i];
               const tinta = ["text-brand-ink", "text-sky-ink", "text-leaf-ink"][i];
               return (
                 <li
                   key={p.title}
-                  className="card card-lift filo overflow-hidden rounded-[--radius-card] bg-paper"
-                  style={{ "--filo": filo } as React.CSSProperties}
+                  className="card card-lift overflow-hidden rounded-[--radius-card] bg-paper"
                 >
                   <Foto
                     slug={fotos[i]}
@@ -300,7 +272,7 @@ export default async function HomePage({
           una familia se lleve dos clases en vez de una. */}
       <section id="clases" className="relative scroll-mt-20 bg-sky-soft">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="titulo max-w-3xl text-4xl font-bold text-ink sm:text-5xl">
+          <h2 className="max-w-3xl text-4xl font-bold text-ink sm:text-5xl">
             {c.classes.title}
           </h2>
           <p className="mt-5 max-w-2xl text-lg text-ink">
@@ -344,34 +316,34 @@ export default async function HomePage({
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <div>
-              <h2 className="titulo max-w-3xl text-4xl font-bold sm:text-5xl">
+              <h2 className="max-w-3xl text-4xl font-bold sm:text-5xl">
                 {c.gallery.title}
               </h2>
               <p className="mt-5 max-w-2xl text-lg text-ink-soft">
                 {c.gallery.lead}
               </p>
             </div>
-            {/* En pantalla grande el botón va también arriba, a la derecha
-                del título, que si no queda media franja vacía. */}
+            {/* Era un enlace de texto y pasaba desapercibido. Mismo lugar,
+                ahora con forma de botón. */}
             <Link
               href={localePath(locale, "/store")}
-              className="btn btn-linea tap hidden items-center rounded-full px-6 py-3 text-base font-bold lg:inline-flex"
+              className="btn btn-fuerte tap inline-flex items-center rounded-full px-7 py-3.5 text-base font-bold"
             >
               {c.gallery.cta} <span aria-hidden="true" className="ml-2">→</span>
             </Link>
           </div>
 
           <ul className="mt-14 grid grid-cols-2 gap-5 sm:gap-6 md:grid-cols-3">
-            {GALERIA.slice(0, 6).map((p) => (
+            {OBRA.slice(0, 6).map((p) => (
               <li key={p.slug}>
                 <figure className="card-lift">
                   {/* Proporción fija para todas. Las piezas vienen en
                       tamaños distintos (hay una apaisada entre ocho
                       verticales) y en una rejilla eso deja huecos. Acá se
                       recortan parejas; la pieza entera se ve en la tienda. */}
-                  <div className="aspect-4/3 overflow-hidden rounded-[--radius-card] border border-line bg-paper-warm">
+                  <div className="aspect-[4/5] overflow-hidden rounded-[--radius-card] border border-line bg-paper-warm">
                     <Image
-                      src={`/galeria/${p.slug}.webp`}
+                      src={`/obra/${p.slug}.webp`}
                       alt={p.alt[locale]}
                       width={p.w}
                       height={p.h}
@@ -394,18 +366,6 @@ export default async function HomePage({
               </li>
             ))}
           </ul>
-
-          {/* El paso siguiente, a la vista y del tamaño de un botón. Era un
-              enlace de texto arriba a la derecha y pasaba desapercibido: la
-              gente miraba los cuadros y no encontraba cómo llevarse uno. */}
-          <div className="mt-12 flex justify-center">
-            <Link
-              href={localePath(locale, "/store")}
-              className="btn btn-fuerte tap inline-flex items-center rounded-full px-9 py-4 text-lg font-bold"
-            >
-              {c.gallery.cta} <span aria-hidden="true" className="ml-2">→</span>
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -421,7 +381,7 @@ export default async function HomePage({
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <div>
-              <h2 className="titulo max-w-3xl text-4xl font-bold text-ink sm:text-5xl">
+              <h2 className="max-w-3xl text-4xl font-bold text-ink sm:text-5xl">
                 {c.donate.title}
               </h2>
               <p className="mt-5 max-w-2xl text-lg text-ink-soft">
@@ -563,7 +523,7 @@ export default async function HomePage({
             </div>
 
             <div className="p-10 pt-8">
-              <h2 className="titulo text-3xl font-bold sm:text-4xl">{c.store.title}</h2>
+              <h2 className="text-3xl font-bold sm:text-4xl">{c.store.title}</h2>
               <p className="mt-4 text-lg text-ink-soft">{c.store.lead}</p>
 
               <p className="mt-5 flex items-start gap-3 font-bold text-brand-ink">
@@ -575,26 +535,20 @@ export default async function HomePage({
 
               <Link
                 href={localePath(locale, "/store")}
-                className="btn btn-suave tap mt-8 inline-flex items-center rounded-full px-7 py-3.5 text-base font-bold"
+                className="underline-grow mt-7 inline-block text-lg font-bold text-brand-ink"
               >
-                {c.store.cta} <span aria-hidden="true" className="ml-2">→</span>
+                {c.store.cta} →
               </Link>
             </div>
           </article>
 
-          <article className="card card-lift overflow-hidden rounded-[--radius-card] bg-paper">
-            {/* Una foto de un grupo de teatro en vez del dibujo grande que
-                iba acá: el voluntariado es estar en un salón con gente, y
-                eso lo dice mejor una foto. */}
-            <Foto
-              slug="teatro-con-tubos"
-              locale={locale}
-              aspect="aspect-16/10"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
+          <article className="card card-lift overflow-hidden rounded-[--radius-card] border-2 border-sky bg-paper">
+            <div className="icon-play flex items-end justify-center bg-paper-warm px-8 pb-6 pt-10" aria-hidden="true">
+              <IconHelpingHands className="h-40 w-40" />
+            </div>
 
             <div className="p-10 pt-8">
-              <h2 className="titulo text-3xl font-bold sm:text-4xl">{c.volunteer.title}</h2>
+              <h2 className="text-3xl font-bold sm:text-4xl">{c.volunteer.title}</h2>
               <p className="mt-4 text-lg text-ink-soft">{c.volunteer.lead}</p>
 
               <ul className="mt-6 space-y-4">
@@ -613,29 +567,14 @@ export default async function HomePage({
 
               <Link
                 href={localePath(locale, "/volunteer")}
-                className="btn btn-teatro tap mt-8 inline-flex items-center rounded-full px-7 py-3.5 text-base font-bold"
+                className="underline-grow mt-7 inline-block text-lg font-bold text-sky-ink"
               >
-                {c.volunteer.cta} <span aria-hidden="true" className="ml-2">→</span>
+                {c.volunteer.cta} →
               </Link>
             </div>
           </article>
         </div>
       </section>
-
-      <Banda tono="leaf" titulo={c.closing.title} texto={c.closing.body}>
-        <a
-          href="#clases"
-          className="btn btn-fuerte tap inline-flex items-center rounded-full px-9 py-4 text-lg font-bold"
-        >
-          {c.closing.primary}
-        </a>
-        <a
-          href={ORG.phoneHref}
-          className="btn btn-linea tap inline-flex items-center rounded-full px-9 py-4 text-lg font-bold"
-        >
-          {c.closing.call} · {ORG.phone}
-        </a>
-      </Banda>
     </>
   );
 }

@@ -58,28 +58,19 @@ pasa.
 | `btn-linea` | Blanco con borde gris | Todo lo demás: llamar, redes, volver. |
 | `btn-arte` / `btn-teatro` / `btn-guitarra` | Tinte al 40 % del color de cada clase | Solo en el selector de clases. |
 
-### Los detalles
-
-Cuatro gestos, los cuatro sacados del logo y del manual. Se repiten con
-disciplina en todo el sitio; no se inventa un quinto.
-
-| Clase | Qué es |
-|---|---|
-| `.titulo` | La barrita magenta, verde y cian sobre cada título de sección: los colores de las letras A, R y T. |
-| `.marco` | Las dos esquinas del logo alrededor de una foto. |
-| `.respaldo` | Un bloque de tinte corrido detrás de la foto. |
-| `<Banda>` | La franja de cierre de página, con la acción que se espera. Nunca rosa, porque el pie ya lo es. |
-
-Reglas que salieron de la revisión del cliente:
+### Reglas que salieron de la revisión del cliente
 
 - **Un botón rosa claro (`btn-suave`) no va sobre fondo rosa.** Sobre un
   tinte, el botón secundario es `btn-linea` (blanco).
 - **La acción va en la cabecera de la página**, no después de tres secciones.
-- **Una foto se usa en una sola página.** La obra de la tienda se muestra en
-  la tienda; la portada y "Nosotros" usan la galería (`GALERIA` en
-  `content/obra.ts`).
-- **En teléfono las fotos de grupo van verticales**, para que el recorte no
-  se quede con la mesa.
+- **En teléfono la foto de portada va vertical**, para que el recorte no se
+  quede con la mesa.
+- **La portada no se rediseña para arreglar un detalle.** En diciembre de
+  2026 se le agregaron adornos (barritas de color en los títulos, esquinas
+  alrededor de las fotos, una cinta de datos, una franja de cierre) y el
+  cliente pidió volver atrás: se había perdido el concepto. Quedó la portada
+  de antes con tres ajustes chicos. Un pedido de "se ve económica" se resuelve
+  primero con lo que ya hay, y se muestra antes de cambiar la estructura.
 
 ### El logo y las tramas
 

@@ -16,7 +16,7 @@ export default function Preguntas({ locale }: { locale: Locale }) {
   return (
     <section className="bg-paper">
       <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6">
-        <h2 className="titulo text-4xl sm:text-5xl">{FAQ_TITULO[locale]}</h2>
+        <h2 className="text-4xl sm:text-5xl">{FAQ_TITULO[locale]}</h2>
         <div className="mt-10 divide-y divide-line border-y border-line">
           {lista.map((x) => (
             <details key={x.q} className="group">

@@ -30,7 +30,7 @@ export default function Banda({
     <section className={`relative isolate overflow-hidden ${FONDO[tono]}`}>
       <div aria-hidden="true" className={`trama ${TRAMA[tono]} text-paper`} />
       <div className="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-24">
-        <h2 className="titulo titulo-centro text-4xl sm:text-5xl">{titulo}</h2>
+        <h2 className="text-4xl sm:text-5xl">{titulo}</h2>
         {texto && (
           <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-soft">{texto}</p>
         )}

@@ -117,13 +117,6 @@ const DICTS = {
       cta: "Donate",
     },
 
-    facts: [
-      { n: "2008", label: "Making art together since" },
-      { n: "3", label: "Classes, every Saturday" },
-      { n: "{price}", label: "Per month, materials included" },
-      { n: "1:1", label: "Support when needed, at no extra cost" },
-    ],
-
     closing: {
       title: "Ready to pick your Saturday?",
       body: "Choose one class or all three. If the fee is a problem, ask us: nobody is turned away for money.",
@@ -133,10 +126,10 @@ const DICTS = {
 
     gallery: {
       title: "What comes out of the room",
-      lead: "Work by our students, straight from the Saturday classes.",
+      lead: "Work by our students. Every piece in the store is one of these.",
       byLabel: "by",
       sold: "Sold",
-      cta: "See the pieces for sale",
+      cta: "See the store",
     },
 
     store: {
@@ -276,13 +269,6 @@ const DICTS = {
       cta: "Donar",
     },
 
-    facts: [
-      { n: "2008", label: "Haciendo arte juntos desde" },
-      { n: "3", label: "Clases, todos los sábados" },
-      { n: "{price}", label: "Al mes, con materiales incluidos" },
-      { n: "1:1", label: "Apoyo cuando hace falta, sin costo adicional" },
-    ],
-
     closing: {
       title: "¿Listo para elegir tu sábado?",
       body: "Elige una clase o las tres. Si la cuota es un problema, pregúntanos: a nadie se le dice que no por dinero.",
@@ -292,10 +278,10 @@ const DICTS = {
 
     gallery: {
       title: "Lo que sale del salón",
-      lead: "Obra de nuestros estudiantes, salida de las clases del sábado.",
+      lead: "Obra de nuestros estudiantes. Cada pieza de la tienda es una de estas.",
       byLabel: "de",
       sold: "Vendido",
-      cta: "Ver las piezas a la venta",
+      cta: "Ver la tienda",
     },
 
     store: {

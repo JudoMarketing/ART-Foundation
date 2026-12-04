@@ -85,7 +85,7 @@ export default async function ClassesPage({
           manejar. */}
       <section className="bg-sky-soft">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="titulo text-4xl font-bold text-ink sm:text-5xl">{c.dayTitle}</h2>
+          <h2 className="text-4xl font-bold text-ink sm:text-5xl">{c.dayTitle}</h2>
           <p className="mt-4 text-lg text-ink-soft">{c.dayLead}</p>
 
           <ol className="mt-12 grid gap-4 md:grid-cols-3">
@@ -136,7 +136,7 @@ export default async function ClassesPage({
           la clase de fricción que hace que alguien se vaya. */}
       <section id="clases" className="relative scroll-mt-20 bg-brand-soft">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="titulo text-4xl font-bold text-ink sm:text-5xl">{c.pickTitle}</h2>
+          <h2 className="text-4xl font-bold text-ink sm:text-5xl">{c.pickTitle}</h2>
           <p className="mt-4 max-w-2xl text-lg text-ink">{home.classes.lead}</p>
 
           <div className="mt-12">
@@ -162,7 +162,7 @@ export default async function ClassesPage({
       {/* Qué viene incluido: cuatro dibujos y cuatro frases cortas. */}
       <section className="paper-grain bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="titulo text-4xl font-bold sm:text-5xl">{c.includedTitle}</h2>
+          <h2 className="text-4xl font-bold sm:text-5xl">{c.includedTitle}</h2>
 
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {c.included.map((item, i) => {
@@ -189,7 +189,7 @@ export default async function ClassesPage({
           sábado a la mañana. */}
       <section className="paper-grain bg-paper-warm">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="titulo text-4xl font-bold sm:text-5xl">{c.venueTitle}</h2>
+          <h2 className="text-4xl font-bold sm:text-5xl">{c.venueTitle}</h2>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             <article className="card rounded-[--radius-card] bg-paper p-8">

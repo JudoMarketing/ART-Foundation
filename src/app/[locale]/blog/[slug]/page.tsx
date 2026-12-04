@@ -220,7 +220,7 @@ export default async function ArticuloPage({
 
       <aside className="border-t border-line bg-paper-warm">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="titulo text-3xl sm:text-4xl">{c.moreTitle}</h2>
+          <h2 className="text-3xl sm:text-4xl">{c.moreTitle}</h2>
           <ul className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {otros.map((x) => (
               <li key={x.slug}>

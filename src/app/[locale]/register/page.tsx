@@ -58,7 +58,7 @@ export default async function RegisterPage({
           entre "esto es largo" y "esto son cuatro cosas". */}
       <section className="paper-grain bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="titulo text-4xl font-bold sm:text-5xl">{c.stepsTitle}</h2>
+          <h2 className="text-4xl font-bold sm:text-5xl">{c.stepsTitle}</h2>
 
           <ol className="mt-14 grid gap-6 sm:grid-cols-2">
             {c.steps.map((step, i) => {
@@ -100,7 +100,7 @@ export default async function RegisterPage({
             <span aria-hidden="true" className="block">
               <IconTicket className="h-10 w-10" />
             </span>
-            <h2 className="titulo mt-5 text-3xl font-bold sm:text-4xl">{c.formTitle}</h2>
+            <h2 className="mt-5 text-3xl font-bold sm:text-4xl">{c.formTitle}</h2>
             <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.formBody}</p>
 
             <div className="mt-8 flex flex-wrap gap-4">

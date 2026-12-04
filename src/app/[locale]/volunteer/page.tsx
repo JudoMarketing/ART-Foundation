@@ -58,7 +58,7 @@ export default async function VolunteerPage({
           vez de sentirse como silencio. */}
       <section id="como" className="paper-grain scroll-mt-24 bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="titulo text-4xl font-bold sm:text-5xl">{c.stepsTitle}</h2>
+          <h2 className="text-4xl font-bold sm:text-5xl">{c.stepsTitle}</h2>
 
           <ol className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {c.steps.map((step, i) => {
@@ -109,7 +109,7 @@ export default async function VolunteerPage({
             <span aria-hidden="true" className="block text-leaf-ink">
               <IconCertificate className="h-12 w-12" />
             </span>
-            <h2 className="titulo mt-6 text-4xl font-bold text-ink sm:text-5xl">
+            <h2 className="mt-6 text-4xl font-bold text-ink sm:text-5xl">
               {c.trackTitle}
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
@@ -122,7 +122,7 @@ export default async function VolunteerPage({
       {/* Lo que se declara en el formulario. */}
       <section className="paper-grain bg-paper-warm">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-          <h2 className="titulo text-3xl font-bold sm:text-4xl">{c.declareTitle}</h2>
+          <h2 className="text-3xl font-bold sm:text-4xl">{c.declareTitle}</h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {c.declare.map((d) => (
               <li
@@ -143,7 +143,7 @@ export default async function VolunteerPage({
             <span aria-hidden="true" className="block">
               <IconSpark className="h-10 w-10" />
             </span>
-            <h2 className="titulo mt-5 text-3xl font-bold sm:text-4xl">{c.internTitle}</h2>
+            <h2 className="mt-5 text-3xl font-bold sm:text-4xl">{c.internTitle}</h2>
             <p className="mt-4 text-lg text-ink-soft">{c.internBody}</p>
           </article>
 
@@ -151,7 +151,7 @@ export default async function VolunteerPage({
             <span aria-hidden="true" className="block">
               <IconHelpingHands className="h-10 w-10" />
             </span>
-            <h2 className="titulo mt-5 text-3xl font-bold sm:text-4xl">{c.cta}</h2>
+            <h2 className="mt-5 text-3xl font-bold sm:text-4xl">{c.cta}</h2>
             <p className="mt-4 text-lg text-ink-soft">{c.formLead}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link

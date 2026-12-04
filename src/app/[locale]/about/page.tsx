@@ -73,7 +73,7 @@ export default async function AboutPage({
       {/* Los cuatro pilares: un verbo y un dibujo cada uno. */}
       <section className="paper-grain bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <h2 className="titulo text-4xl font-bold sm:text-5xl">{c.pillarsTitle}</h2>
+          <h2 className="text-4xl font-bold sm:text-5xl">{c.pillarsTitle}</h2>
 
           <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {c.pillars.map((pillar, i) => {
@@ -167,7 +167,7 @@ export default async function AboutPage({
             ))}
           </ul>
 
-          <h2 className="titulo mt-14 text-4xl font-bold sm:text-5xl">{c.ctaTitle}</h2>
+          <h2 className="mt-14 text-4xl font-bold sm:text-5xl">{c.ctaTitle}</h2>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href={localePath(locale, "/classes")}

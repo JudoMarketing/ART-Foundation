@@ -60,7 +60,7 @@ export default async function RegisterApplyPage({
               <span aria-hidden="true" className="block">
                 <IconTicket className="h-10 w-10" />
               </span>
-              <h2 className="titulo mt-5 text-3xl font-bold sm:text-4xl">
+              <h2 className="mt-5 text-3xl font-bold sm:text-4xl">
                 {c.noClassesTitle}
               </h2>
               <p className="mt-4 max-w-2xl text-lg text-ink-soft">{c.noClassesBody}</p>
