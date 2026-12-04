@@ -884,3 +884,32 @@ html { text-size-adjust: 100%; }
    debajo del otro: en un teléfono se toca el de al lado. Se les da aire acá,
    sin tocar el componente del kit. */
 .jf a { display: inline-block; padding-block: 0.3rem; }
+
+/* La mancha detrás del texto de las cabeceras.
+
+   La trama de líneas blancas es parte de la marca, pero pasando por detrás de
+   un párrafo le cruza las letras y el texto se lee con un parpadeo raro,
+   sobre todo en teléfono, donde el texto ocupa todo el ancho.
+
+   La solución es una mancha clara, como un charco de pintura aguada, debajo
+   del bloque de texto: aclara el fondo y deja las líneas apenas insinuadas
+   ahí, y la trama sigue viéndose entera alrededor. El borde va difuminado
+   para que no se lea como una caja: no hay un contorno que mirar.
+
+   Es blanco translúcido y no un color fijo, así sirve igual sobre el rosa, el
+   celeste, el verde y el gris de las distintas cabeceras. El texto gana
+   contraste, nunca lo pierde, porque el fondo solo puede aclararse. */
+.mancha { position: relative; isolation: isolate; }
+.mancha::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.75rem -1rem -1.5rem;
+  border-radius: 2.5rem 4rem 3rem 4.5rem / 3rem 2.75rem 4rem 3.25rem;
+  background: rgb(255 255 255 / 0.66);
+  box-shadow: 0 0 2.25rem 1.25rem rgb(255 255 255 / 0.66);
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .mancha::before { inset: -2.5rem -2.5rem -2.25rem -2rem; }
+}

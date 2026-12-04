@@ -88,7 +88,9 @@ export default function PageHero({
           foto ? "lg:grid-cols-[1.15fr_1fr] lg:gap-14" : ""
         }`}
       >
-        <div>
+        {/* La misma mancha clara de la portada, por la misma razón: que la
+            trama no pase por detrás de las letras. */}
+        <div className="mancha">
           {eyebrow && <p className={`rotulo ${ROTULO[tone]}`}>{eyebrow}</p>}
           <h1 className="mt-5 max-w-3xl text-5xl sm:text-6xl">{title}</h1>
           {lead && (

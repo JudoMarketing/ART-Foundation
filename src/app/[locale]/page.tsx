@@ -131,7 +131,9 @@ export default async function HomePage({
         <div aria-hidden="true" className="trama trama-mixto text-paper" />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-28">
-          <div>
+          {/* `mancha`: una mancha clara y difuminada detrás del texto, para que
+              las líneas de la trama no le crucen las letras. */}
+          <div className="mancha">
             <p className="rotulo text-ink-soft">{c.hero.eyebrow}</p>
             <h1 className="mt-5 text-5xl leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
               {/* Una sola palabra del titular lleva el color de la marca
