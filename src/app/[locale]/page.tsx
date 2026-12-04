@@ -553,6 +553,16 @@ export default async function HomePage({
               <h2 className="text-3xl font-bold sm:text-4xl">{c.volunteer.title}</h2>
               <p className="mt-4 text-lg text-ink-soft">{c.volunteer.lead}</p>
 
+              {/* El botón va primero, antes de los tres puntos. Estaba al
+                  final como enlace de texto: había que leer toda la tarjeta
+                  para encontrar cómo postularse. */}
+              <Link
+                href={localePath(locale, "/volunteer")}
+                className="btn btn-fuerte tap mt-6 inline-flex items-center rounded-full px-7 py-3.5 text-base font-bold"
+              >
+                {c.volunteer.cta} <span aria-hidden="true" className="ml-2">→</span>
+              </Link>
+
               <ul className="mt-6 space-y-4">
                 {c.volunteer.points.map((point, i) => {
                   const Icon = [IconClock, IconCertificate, IconHelpingHands][i];
@@ -566,13 +576,6 @@ export default async function HomePage({
                   );
                 })}
               </ul>
-
-              <Link
-                href={localePath(locale, "/volunteer")}
-                className="underline-grow mt-7 inline-block text-lg font-bold text-sky-ink"
-              >
-                {c.volunteer.cta} →
-              </Link>
             </div>
           </article>
         </div>
