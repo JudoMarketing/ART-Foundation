@@ -253,7 +253,7 @@ export const TERMS: TermsSection[] = [
       body: [
         "We may update these terms. Each version is dated, and the version you accepted is recorded with your registration. If we change something that affects you materially, we will tell you by email before it takes effect.",
         "These terms are governed by the laws of the State of Florida.",
-        "Questions: info@artfoundation-x-pwd.com · +1 (305) 330-1546 ext. 416 · 10200 NW 25th Street, Suite B-205, Miami, FL 33172.",
+        "Questions: info@artfoundation-x-pwd.com · +1 (305) 330-1546 ext. 416 · 10200 NW 25th Street, Suite B-204, Miami, FL 33172.",
       ],
     },
     es: {
@@ -261,7 +261,7 @@ export const TERMS: TermsSection[] = [
       body: [
         "Podemos actualizar estos términos. Cada versión lleva su fecha, y la versión que usted aceptó queda registrada junto con su inscripción. Si cambiamos algo que le afecte de forma importante, se lo avisamos por correo antes de que entre en vigor.",
         "Estos términos se rigen por las leyes del Estado de Florida.",
-        "Consultas: info@artfoundation-x-pwd.com · +1 (305) 330-1546 ext. 416 · 10200 NW 25th Street, Suite B-205, Miami, FL 33172.",
+        "Consultas: info@artfoundation-x-pwd.com · +1 (305) 330-1546 ext. 416 · 10200 NW 25th Street, Suite B-204, Miami, FL 33172.",
       ],
     },
   },

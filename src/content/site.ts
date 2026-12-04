@@ -18,7 +18,7 @@ export const ORG = {
   flRegistration: "CH73874",
 
   office: {
-    street: "10200 NW 25th Street, Suite B-205",
+    street: "10200 NW 25th Street, Suite B-204",
     city: "Miami",
     state: "FL",
     zip: "33172",
