@@ -75,7 +75,10 @@ pasa.
 ### El logo y las tramas
 
 `public/marca/logo.svg` y `simbolo.svg` son el logo real, en vector, sacado
-del PDF del manual. Las cuatro tramas de línea (`trama-teatro`, `-pintura`,
+del PDF del manual. El símbolo dice **ART** arriba y **xpwd** abajo: la "x"
+en magenta y "pwd" en un gris más oscuro que el marco (`#4a4a49`). La primera
+extracción solo se quedó con el gris del marco y el logo salió sin "pwd"; si
+se vuelve a sacar del PDF, hay que traer los dos grises. Las cuatro tramas de línea (`trama-teatro`, `-pintura`,
 `-musica`, `-mixto`) también salen del manual y van en blanco sobre los
 tintes, en las cabeceras y en el pie, igual que en el sitio anterior.
 

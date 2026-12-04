@@ -4,7 +4,7 @@ import { adm } from "@/content/admin";
 import { haySesion, portalConfigurado } from "@/lib/admin-auth";
 import { idiomaAdmin } from "@/lib/admin-prefs";
 import LoginForm from "./LoginForm";
-import { LogoMark } from "@/components/SiteLogo";
+import SiteLogo from "@/components/SiteLogo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const c = adm(await idiomaAdmin()).login;
@@ -24,7 +24,7 @@ export default async function LoginPage() {
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5 py-16">
       <div className="card rounded-[--radius-card] bg-paper p-8 sm:p-10">
         <span aria-hidden="true" className="block">
-          <LogoMark className="h-12 w-12" />
+          <SiteLogo className="h-14 w-14" />
         </span>
 
         <p className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-ink-soft">
