@@ -41,7 +41,7 @@ const DICTS = {
       founderTitle: "Who started it",
       founderRole: "Founder",
       founderBody:
-        "The foundation grew out of a simple idea: that a person's disability should change how much help they get, and nothing else.",
+        "The foundation grew out of a simple idea: that a person's abilities should change how much help they get, and nothing else.",
       modelTitle: "The ABArt model",
       modelBody:
         "Art as the activity, structured support underneath it. The student comes to make something, and the method is what makes that possible.",
@@ -259,7 +259,7 @@ const DICTS = {
       founderTitle: "Quién la empezó",
       founderRole: "Fundador",
       founderBody:
-        "La fundación salió de una idea simple: que la discapacidad de una persona cambie cuánta ayuda recibe, y nada más.",
+        "La fundación salió de una idea simple: que las habilidades de una persona cambien cuánta ayuda recibe, y nada más.",
       modelTitle: "El modelo ABArt",
       modelBody:
         "El arte es la actividad; debajo va el apoyo estructurado. El estudiante viene a hacer algo, y el método es lo que lo hace posible.",

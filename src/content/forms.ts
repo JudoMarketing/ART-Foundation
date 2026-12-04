@@ -77,7 +77,7 @@ const DICTS = {
 
     checkTitle: "Police background check",
     checkIntro:
-      "We work with children and adults with disabilities, so this one is not optional.",
+      "We work with children and adults with different abilities, so this one is not optional.",
     checkDate: "Date the check was issued",
     checkDateHelp: "It has to be less than 6 months old.",
     checkFile: "Upload the document",
@@ -159,7 +159,7 @@ const DICTS = {
 
     checkTitle: "Chequeo policial",
     checkIntro:
-      "Trabajamos con niños y con adultos con discapacidad, así que este no es opcional.",
+      "Trabajamos con niños y con adultos con habilidades diferentes, así que este no es opcional.",
     checkDate: "Fecha de emisión del chequeo",
     checkDateHelp: "Tiene que tener menos de 6 meses.",
     checkFile: "Sube el documento",

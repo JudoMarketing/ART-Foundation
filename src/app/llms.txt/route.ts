@@ -24,7 +24,7 @@ export function GET() {
   const lineas = [
     `# ${ORG.name}`,
     "",
-    `> Nonprofit (${ORG.taxStatus}) in Miami, Florida. Art, theatre and guitar classes on Saturdays for students of all abilities. Students with and without disabilities share the same class, and one-on-one support comes at no extra cost. The site is in English and Spanish.`,
+    `> Nonprofit (${ORG.taxStatus}) in Miami, Florida. Art, theatre and guitar classes on Saturdays for students of all abilities. Everyone shares the same class, and one-on-one support comes at no extra cost. The site is in English and Spanish.`,
     "",
     "## Key facts",
     "",

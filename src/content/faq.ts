@@ -56,10 +56,10 @@ export function faq(locale: Locale): Pregunta[] {
       },
       {
         q: "¿Quién puede inscribirse?",
-        a: "Cualquiera. Estudiantes con y sin discapacidad comparten la misma clase, los mismos profesores y el mismo salón. Lo único que cambia es cuánto apoyo recibe cada uno.",
+        a: "Cualquiera. Estudiantes de todas las habilidades comparten la misma clase, los mismos profesores y el mismo salón. Lo único que cambia es cuánto apoyo recibe cada uno.",
       },
       {
-        q: "¿Hay apoyo uno a uno para estudiantes con discapacidad?",
+        q: "¿Hay apoyo uno a uno para estudiantes con habilidades diferentes?",
         a: "Sí, y sin costo adicional. Se pide en el formulario de inscripción y ese es todo el trámite.",
       },
       {
@@ -88,10 +88,10 @@ export function faq(locale: Locale): Pregunta[] {
     },
     {
       q: "Who can sign up?",
-      a: "Anyone. Students with and without disabilities share the same class, the same teachers and the same room. The only thing that changes is how much support each student receives.",
+      a: "Anyone. Students of all abilities share the same class, the same teachers and the same room. The only thing that changes is how much support each student receives.",
     },
     {
-      q: "Is there one-on-one support for students with disabilities?",
+      q: "Is there one-on-one support for students with different abilities?",
       a: "Yes, at no extra cost. You ask for it on the registration form and that is the whole process.",
     },
     {

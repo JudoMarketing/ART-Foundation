@@ -104,7 +104,7 @@ export const TERMS: TermsSection[] = [
   {
     id: "health-info",
     en: {
-      title: "Disability and health information",
+      title: "Health and support information",
       body: [
         "The registration form asks whether the student needs one-on-one support and about any condition we should know in order to keep them safe. That is sensitive information and we treat it that way.",
         "It is seen only by the staff and instructors who work directly with that student, and by the administrator who assigns support. We do not sell it, we do not share it with advertisers, and we do not publish it.",
@@ -112,7 +112,7 @@ export const TERMS: TermsSection[] = [
       ],
     },
     es: {
-      title: "Información de discapacidad y de salud",
+      title: "Información de salud y de apoyo",
       body: [
         "El formulario de inscripción pregunta si el estudiante necesita apoyo uno a uno y por cualquier condición que debamos conocer para cuidarlo. Esa información es sensible y la tratamos como tal.",
         "Solo la ven el personal y los instructores que trabajan directamente con ese estudiante, y la administradora que asigna el apoyo. No la vendemos, no la compartimos con anunciantes y no la publicamos.",

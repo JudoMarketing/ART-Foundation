@@ -47,12 +47,12 @@ const DICTS = {
       lead: "Everyone. That is not a slogan. It is how the room actually works.",
       points: [
         {
-          title: "Students with disabilities",
+          title: "Students with different abilities",
           body:
             "If a student needs one-on-one attention, our volunteers and students provide it at no extra cost. You ask for it on the registration form and that is the whole process.",
         },
         {
-          title: "Students without disabilities",
+          title: "And everyone else",
           body:
             "Children and adults join because they want to make art. Same class, same teachers, same room.",
         },
@@ -199,12 +199,12 @@ const DICTS = {
       lead: "Para todos. No es una frase bonita: así funciona el salón de verdad.",
       points: [
         {
-          title: "Estudiantes con discapacidad",
+          title: "Estudiantes con habilidades diferentes",
           body:
             "Si un estudiante necesita atención uno a uno, nuestros voluntarios y estudiantes se la dan sin costo adicional. Se pide en el formulario de inscripción y ya está.",
         },
         {
-          title: "Estudiantes sin discapacidad",
+          title: "Y todos los demás",
           body:
             "Niños y adultos que vienen porque quieren hacer arte. La misma clase, los mismos maestros, el mismo salón.",
         },
